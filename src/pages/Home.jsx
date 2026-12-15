@@ -1,33 +1,37 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { grants, honors, memberships, newsColumns, path, profile, research, service, ui } from "../data/site.js";
+import { grants, honors, newsColumns, path, profile, research, service, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
 import TrackPapers from "../components/TrackPapers.jsx";
-import { Arrow } from "../components/Icons.jsx";
 
 export default function Home() {
   const { lang, t } = useI18n();
   const [newsIndex, setNewsIndex] = useState(0);
+  const [newsSwap, setNewsSwap] = useState(false);
   const headline = profile.headline[lang];
   const newsColumn = newsColumns[newsIndex];
+
+  function selectNews(index) {
+    if (index === newsIndex) return;
+    setNewsSwap(true);
+    setNewsIndex(index);
+  }
 
   return (
     <div className="shell">
       <section className="opening">
-        <p className="mark">{t(profile.concern)}</p>
         <h1>
           {headline[0]}
-          <br />
           <span>{headline[1]}</span>
         </h1>
         <p className="lede">{t(profile.lede)}</p>
         <div className="hero-actions">
-          <Link className="btn-primary" to="/research">
-            {t(ui.researchCta)} <Arrow size={13} />
+          <Link className="line-link" to="/research">
+            {t(ui.researchCta)}
           </Link>
           {profile.scholar && (
-            <a className="text-link" href={profile.scholar} target="_blank" rel="noreferrer">
-              {ui.scholar} <Arrow size={12} />
+            <a className="line-link" href={profile.scholar} target="_blank" rel="noreferrer">
+              {ui.scholar}
             </a>
           )}
         </div>
@@ -62,14 +66,19 @@ export default function Home() {
                 type="button"
                 role="tab"
                 aria-selected={index === newsIndex}
-                onClick={() => setNewsIndex(index)}
+                onClick={() => selectNews(index)}
               >
                 {t(column.title)}
               </button>
             ))}
           </div>
         </header>
-        <div className="news-list" role="tabpanel">
+        <div
+          className={newsSwap ? "news-list is-swap" : "news-list"}
+          role="tabpanel"
+          key={newsColumn.title.en}
+          onAnimationEnd={() => setNewsSwap(false)}
+        >
           {newsColumn.items.map((item) => {
             const key = `${item.date}-${item.title.zh}`;
             const body = (
@@ -107,7 +116,6 @@ export default function Home() {
       <section className="block" aria-labelledby="path-title">
         <header className="runhead">
           <h2 id="path-title">{t(ui.pathTitle)}</h2>
-          <span>{t(ui.pathKicker)}</span>
         </header>
         <div className="path-board">
           {path.map((item) => (
@@ -194,7 +202,6 @@ export default function Home() {
       <section className="block" aria-labelledby="service-title">
         <header className="runhead">
           <h2 id="service-title">{t(ui.serviceTitle)}</h2>
-          <span>{t(ui.serviceKicker)}</span>
         </header>
         <div className="service-grid">
           {service.map((item) => (
@@ -205,35 +212,19 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="memberships">
-          {memberships.map((item) => (
-            <div key={item.name.en}>
-              <strong>{t(item.name)}</strong>
-              <span>{t(item.text)}</span>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className="contact-panel" id="contact">
         <div>
-          <p className="mark">{t(ui.connect)}</p>
-          <h2>
-            {ui.connectTitle[lang][0]}
-            <br />
-            {ui.connectTitle[lang][1]}
-          </h2>
-          <p>{t(ui.connectLede)}</p>
-        </div>
-        <div className="contact-aside">
-          <figure className="qr-card">
-            <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="148" height="148" />
-            <figcaption>{t(ui.qrNote)}</figcaption>
-          </figure>
-          <a className="mail-link" href={`mailto:${profile.email}`}>
-            {profile.email} <Arrow />
+          <h2>{ui.connectTitle[lang][0]}</h2>
+          <a className="line-link" href={`mailto:${profile.email}`}>
+            {profile.email}
           </a>
         </div>
+        <figure className="qr-card">
+          <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="148" height="148" />
+          <figcaption>{t(ui.qrNote)}</figcaption>
+        </figure>
       </section>
     </div>
   );
