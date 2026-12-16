@@ -213,9 +213,20 @@ img { max-width: 100%; display: block; }
   margin: 0;
 }
 
-.meter-counts div { text-align: right; }
+.meter-counts div,
+.meter-counts a { text-align: right; }
 
-.meter-counts dt {
+.meter-counts a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.meter-counts a:hover .meter-name { color: var(--accent); }
+
+.meter-counts dt,
+.meter-counts .meter-num {
+  display: block;
   margin: 0;
   color: var(--accent);
   font-family: "Noto Serif SC", "Source Serif 4", serif;
@@ -224,11 +235,15 @@ img { max-width: 100%; display: block; }
   line-height: 1;
 }
 
-.meter-counts dd {
+.meter-counts dd,
+.meter-counts .meter-name {
+  display: block;
   margin: 4px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
+
+.paper-group:target .honor-label { color: var(--accent); }
 
 .topic-row {
   display: flex;

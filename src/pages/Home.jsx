@@ -109,9 +109,9 @@ export default function Home() {
   const grantYears = countsByYear(grants, (item) => item.period.zh);
   const closedGrants = grants.filter((item) => item.closed).length;
   const paperGroups = [
-    { zh: "期刊论文", en: "Journal articles", type: "期刊论文" },
-    { zh: "会议论文", en: "Conference papers", type: "会议论文" },
-    { zh: "国家级报刊", en: "National newspapers", type: "报刊" },
+    { id: "journals", zh: "期刊论文", en: "Journal articles", type: "期刊论文" },
+    { id: "conferences", zh: "会议论文", en: "Conference papers", type: "会议论文" },
+    { id: "newspapers", zh: "国家级报刊", en: "National newspapers", type: "报刊" },
   ].map((group) => ({
     ...group,
     items: listedPapers.filter((paper) => paper.type.zh === group.type),
@@ -266,17 +266,17 @@ export default function Home() {
         <h2 id="papers-title">{t(ui.papersTitle)}</h2>
         <div className="section-meter">
           <YearBars series={paperYears} label={lang === "zh" ? "逐年成果" : "Output by year"} />
-          <dl className="meter-counts">
+          <div className="meter-counts">
             {paperGroups.map((group) => (
-              <div key={group.zh}>
-                <dt>{group.items.length}</dt>
-                <dd>{lang === "zh" ? group.zh : group.en}</dd>
-              </div>
+              <a key={group.id} href={`#papers-${group.id}`}>
+                <span className="meter-num">{group.items.length}</span>
+                <span className="meter-name">{lang === "zh" ? group.zh : group.en}</span>
+              </a>
             ))}
-          </dl>
+          </div>
         </div>
         {paperGroups.map((group) => (
-          <div key={group.zh}>
+          <div className="paper-group" key={group.id} id={`papers-${group.id}`}>
             <h3 className="honor-label">{lang === "zh" ? group.zh : group.en}</h3>
             <div className="output-list">
               {group.items.map((paper) => {
