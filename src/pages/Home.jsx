@@ -30,6 +30,40 @@ function Record({ time, title, text, href }) {
   return <article className="news-card">{inner}</article>;
 }
 
+function countsByYear(items, getYear) {
+  const map = new Map();
+  items.forEach((item) => {
+    const year = Number(getYear(item));
+    map.set(year, (map.get(year) || 0) + 1);
+  });
+  return [...map.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([year, count]) => ({ year, count }));
+}
+
+function YearBars({ series, label }) {
+  const max = Math.max(1, ...series.map((item) => item.count));
+  if (!series.length) return null;
+  return (
+    <figure className="year-bars">
+      <div className="year-bars-plot">
+        {series.map((item) => (
+          <span
+            key={item.year}
+            style={{ height: `${Math.max(16, Math.round((item.count / max) * 100))}%` }}
+            title={`${item.year} ${item.count}`}
+          />
+        ))}
+      </div>
+      <figcaption>
+        <span>{series[0].year}</span>
+        <span>{label}</span>
+        <span>{series[series.length - 1].year}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
 function honorLine(item, lang, t) {
   const grade = t(item.grade);
   const note = t(item.note);
@@ -44,6 +78,15 @@ export default function Home() {
   const fieldwork = newsColumns.find((column) => column.title.en === "Fieldwork");
   const organizing = newsColumns.find((column) => column.title.en === "Organizing");
   const listedPapers = [...papers].sort((a, b) => b.year - a.year);
+  const paperYears = countsByYear(papers, (paper) => paper.year);
+  const grantYears = countsByYear(grants, (item) => item.period.zh);
+  const closedGrants = grants.filter((item) => item.closed).length;
+  const paperTypes = ["期刊论文", "会议论文", "报刊"]
+    .map((zh) => ({
+      label: lang === "zh" ? zh : papers.find((paper) => paper.type.zh === zh)?.type.en,
+      count: papers.filter((paper) => paper.type.zh === zh).length,
+    }))
+    .filter((item) => item.count);
   const secondaryName = lang === "zh" ? profile.nameLatin : profile.name.zh;
 
   const toc = [
@@ -76,6 +119,7 @@ export default function Home() {
             <p className="dossier-unit">{t(profile.post)}</p>
           </div>
         </div>
+        <YearBars series={paperYears} label={lang === "zh" ? "逐年成果" : "Output by year"} />
       </header>
 
       <div className="dossier-contact">
@@ -127,6 +171,13 @@ export default function Home() {
 
       <section className="block" id="tracks" aria-labelledby="tracks-title">
         <h2 id="tracks-title">{t(ui.glanceLabel)}</h2>
+        <div className="topic-row">
+          {research.tracks.map((track) => (
+            <a key={track.index} href="#tracks">
+              {t(track.title)}
+            </a>
+          ))}
+        </div>
         <div className="theme-board">
           {research.tracks.map((track) => (
             <article key={track.index}>
@@ -140,6 +191,19 @@ export default function Home() {
 
       <section className="block" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t(ui.projectsShort)}</h2>
+        <div className="section-meter">
+          <YearBars series={grantYears} label={lang === "zh" ? "逐年课题" : "Projects by year"} />
+          <dl className="meter-counts">
+            <div>
+              <dt>{closedGrants}</dt>
+              <dd>{lang === "zh" ? "已结题" : "Finished"}</dd>
+            </div>
+            <div>
+              <dt>{grants.length - closedGrants}</dt>
+              <dd>{lang === "zh" ? "在研" : "Active"}</dd>
+            </div>
+          </dl>
+        </div>
         <div className="grant-list">
           {grants.map((item) => (
             <article key={item.id}>
@@ -156,6 +220,17 @@ export default function Home() {
 
       <section className="block" id="papers" aria-labelledby="papers-title">
         <h2 id="papers-title">{t(ui.papersTitle)}</h2>
+        <div className="section-meter">
+          <YearBars series={paperYears} label={lang === "zh" ? "逐年成果" : "Output by year"} />
+          <dl className="meter-counts">
+            {paperTypes.map((item) => (
+              <div key={item.label}>
+                <dt>{item.count}</dt>
+                <dd>{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
         <div className="output-list">
           {listedPapers.map((paper) => {
             const href = paper.href || `/research#paper-${paper.id}`;
