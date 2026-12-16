@@ -51,9 +51,6 @@ export default function Layout() {
       </a>
       <aside className={open ? "spine is-open" : "spine"}>
         <div className="spine-top">
-          <Link className="seal" to="/" aria-label={t(profile.name)}>
-            {profile.monogram}
-          </Link>
           <button
             className="spine-close"
             type="button"

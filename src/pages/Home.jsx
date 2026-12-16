@@ -25,23 +25,12 @@ export default function Home() {
           <span>{headline[1]}</span>
         </h1>
         <p className="lede">{t(profile.lede)}</p>
-        <div className="hero-actions">
-          <Link className="line-link" to="/research">
-            {t(ui.researchCta)}
-          </Link>
-          {profile.scholar && (
-            <a className="line-link" href={profile.scholar} target="_blank" rel="noreferrer">
-              {ui.scholar}
-            </a>
-          )}
-        </div>
       </section>
 
       <section className="theme-board" aria-label={t(ui.glanceLabel)}>
         {research.tracks.map((track) => (
           <article key={track.index}>
-            <span>{track.index}</span>
-            <strong>{t(track.title)}</strong>
+            <h2>{t(track.title)}</h2>
             <TrackPapers paperIds={track.paperIds} lang={lang} className="theme-papers" />
           </article>
         ))}
@@ -139,10 +128,6 @@ export default function Home() {
         <div className="grant-list">
           {grants.map((item) => (
             <article key={item.id}>
-              <div className="grant-meta">
-                <span className="service-role">{t(item.role)}</span>
-                <span className="closed-tag">{t(ui.grantClosed)}</span>
-              </div>
               <h3>{t(item.title)}</h3>
               <p>
                 {t(item.org)} · {item.no}
@@ -167,29 +152,32 @@ export default function Home() {
         ].map(([label, items]) => (
           <div key={label.en}>
             <h3 className="honor-label">{t(label)}</h3>
-            <div className="grant-list">
+            <div className="news-list">
               {items.map((item) => {
+                const grade = t(item.grade);
+                const note = t(item.note);
+                const parts = grade.split(/[·、]/).map((part) => part.trim()).filter(Boolean);
+                const covered = parts.length > 0 && parts.every((part) => note.includes(part));
+                const line = covered ? note : lang === "zh" ? `${grade}。${note}` : `${grade}. ${note}`;
                 const inner = (
                   <>
-                    <div className="grant-meta">
-                      <span className="service-role">{t(item.kind)}</span>
-                      <span className="closed-tag">{t(item.grade)}</span>
-                      <time>{item.year}</time>
+                    <time>{item.year}</time>
+                    <div>
+                      <h3>{t(item.title)}</h3>
+                      <p>{line}</p>
                     </div>
-                    <h3>{t(item.title)}</h3>
-                    <p>{t(item.note)}</p>
                   </>
                 );
                 const key = `${item.year}-${item.kind.zh}-${item.grade.zh}-${item.title.zh}`;
                 if (item.href?.startsWith("/")) {
                   return (
-                    <Link className="honor-card" to={item.href} key={key}>
+                    <Link className="news-card" to={item.href} key={key}>
                       {inner}
                     </Link>
                   );
                 }
                 return (
-                  <article key={key}>
+                  <article className="news-card" key={key}>
                     {inner}
                   </article>
                 );
@@ -206,7 +194,6 @@ export default function Home() {
         <div className="service-grid">
           {service.map((item) => (
             <article key={item.title.en}>
-              <div className="service-role">{t(item.role)}</div>
               <h3>{t(item.title)}</h3>
               <p>{t(item.text)}</p>
             </article>

@@ -103,9 +103,6 @@ export default function Research() {
       <div className="tracks">
         {research.tracks.map((track) => (
           <article className="track" key={track.index}>
-            <div className="track-kicker">
-              {track.index} {t(track.stage)}
-            </div>
             <h3>{t(track.title)}</h3>
             <p>{t(track.text)}</p>
             <TrackPapers paperIds={track.paperIds} lang={lang} showYear />
@@ -132,10 +129,6 @@ export default function Research() {
       <div className="grant-list">
         {grants.map((item) => (
           <article key={item.id}>
-            <div className="grant-meta">
-              <span className="service-role">{t(item.role)}</span>
-              <span className="closed-tag">{t(ui.grantClosed)}</span>
-            </div>
             <h3>{t(item.title)}</h3>
             <p>
               {t(item.org)} · {item.no}

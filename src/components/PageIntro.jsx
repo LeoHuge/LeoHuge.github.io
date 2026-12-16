@@ -1,8 +1,7 @@
-export default function PageIntro({ kicker, title, aside, children }) {
+export default function PageIntro({ title, aside, children }) {
   return (
     <header className="page-intro">
       <div>
-        <p className="crumb">{kicker}</p>
         <h1>{title}</h1>
         {children}
       </div>
