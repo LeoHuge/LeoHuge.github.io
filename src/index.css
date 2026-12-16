@@ -214,15 +214,26 @@ img { max-width: 100%; display: block; }
 }
 
 .meter-counts div,
-.meter-counts a { text-align: right; }
+.meter-counts a,
+.meter-counts button { text-align: right; }
 
-.meter-counts a {
+.meter-counts a,
+.meter-counts button {
   display: block;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.meter-counts a:hover .meter-name { color: var(--accent); }
+.meter-counts a:hover .meter-name,
+.meter-counts button:hover .meter-name,
+.meter-counts button.is-on .meter-name { color: var(--accent); }
+
+.meter-counts button.is-on .meter-name { box-shadow: inset 0 -1px 0 var(--accent); }
 
 .meter-counts dt,
 .meter-counts .meter-num {
@@ -243,7 +254,22 @@ img { max-width: 100%; display: block; }
   font-size: 13px;
 }
 
-.paper-group:target .honor-label { color: var(--accent); }
+.paper-reveal { height: 0; overflow: hidden; }
+
+.paper-reveal.is-open { height: auto; overflow: visible; }
+
+.paper-reveal-body { padding-top: 22px; }
+
+.paper-reveal-body .honor-label { margin-top: 0; color: var(--accent); }
+
+@keyframes paper-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.paper-reveal.is-open .paper-reveal-body {
+  animation: paper-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
 
 .topic-row {
   display: flex;
@@ -1321,7 +1347,8 @@ img { max-width: 100%; display: block; }
   .arrive .page > :not(.page-intro):not(.article):not(.empty):not(h1),
   .arrive .article > :not(h1),
   .arrive .empty > :not(h1),
-  .news-list.is-swap { animation: none; }
+  .news-list.is-swap,
+  .paper-reveal.is-open .paper-reveal-body { animation: none; }
   .mast-nav a,
   .chip { transition: none; }
 }

@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { grants, honors, newsColumns, papers, path, profile, research, service, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
@@ -101,6 +102,10 @@ const honorTiers = [
 
 export default function Home() {
   const { lang, t } = useI18n();
+  const [activePaperId, setActivePaperId] = useState(null);
+  const [visiblePaperId, setVisiblePaperId] = useState(null);
+  const [paperMotion, setPaperMotion] = useState(null);
+  const paperPanelRef = useRef(null);
   const awardCount = Object.values(honors).reduce((sum, list) => sum + list.length, 0);
   const fieldwork = newsColumns.find((column) => column.title.en === "Fieldwork");
   const organizing = newsColumns.find((column) => column.title.en === "Organizing");
@@ -131,6 +136,75 @@ export default function Home() {
       .flat()
       .filter((item) => !placed.has(item.title.zh)),
   });
+  const visiblePaperGroup = paperGroups.find((group) => group.id === visiblePaperId) || null;
+
+  useLayoutEffect(() => {
+    if (!paperMotion) return undefined;
+    const panel = paperPanelRef.current;
+    if (!panel) return undefined;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const { from, open } = paperMotion;
+
+    panel.style.transition = "none";
+    panel.style.height = open ? "auto" : `${from}px`;
+    const to = open ? panel.getBoundingClientRect().height : 0;
+
+    const parkMeter = () => {
+      const meter = document.querySelector("#papers .section-meter");
+      if (!meter) return;
+      const meterTop = meter.getBoundingClientRect().top;
+      if (meterTop > 96 || meterTop < 56) {
+        window.scrollTo({
+          top: window.scrollY + meterTop - 72,
+          behavior: reduce ? "auto" : "smooth",
+        });
+      }
+    };
+
+    if (reduce || Math.abs(to - from) < 1) {
+      panel.style.transition = "";
+      panel.style.height = open ? "" : "0px";
+      panel.style.overflow = open ? "" : "hidden";
+      if (!open) setVisiblePaperId(null);
+      else parkMeter();
+      return undefined;
+    }
+
+    panel.style.height = `${from}px`;
+    panel.style.overflow = "hidden";
+    panel.getBoundingClientRect();
+    panel.style.transition = "height 680ms cubic-bezier(0.22, 1, 0.36, 1)";
+    panel.style.height = `${to}px`;
+    if (open) parkMeter();
+
+    let settled = false;
+    const finish = (event) => {
+      if (event.propertyName !== "height" || settled) return;
+      settled = true;
+      panel.removeEventListener("transitionend", finish);
+      panel.style.transition = "";
+      panel.style.height = open ? "" : "0px";
+      panel.style.overflow = open ? "" : "hidden";
+      if (!open) setVisiblePaperId(null);
+    };
+    panel.addEventListener("transitionend", finish);
+    const timer = window.setTimeout(() => finish({ propertyName: "height" }), 760);
+    return () => {
+      settled = true;
+      window.clearTimeout(timer);
+      panel.removeEventListener("transitionend", finish);
+    };
+  }, [paperMotion]);
+
+  const choosePaperGroup = (id) => {
+    const panel = paperPanelRef.current;
+    const from = panel ? panel.getBoundingClientRect().height : 0;
+    const open = activePaperId !== id;
+    if (open) setVisiblePaperId(id);
+    setActivePaperId(open ? id : null);
+    setPaperMotion({ from, open, id, token: Date.now() });
+  };
+
   const secondaryName = lang === "zh" ? profile.nameLatin : profile.name.zh;
 
   const toc = [
@@ -268,41 +342,55 @@ export default function Home() {
           <YearBars series={paperYears} label={lang === "zh" ? "逐年成果" : "Output by year"} />
           <div className="meter-counts">
             {paperGroups.map((group) => (
-              <a key={group.id} href={`#papers-${group.id}`}>
+              <button
+                key={group.id}
+                type="button"
+                className={activePaperId === group.id ? "is-on" : undefined}
+                aria-expanded={activePaperId === group.id}
+                aria-controls="papers-panel"
+                onClick={() => choosePaperGroup(group.id)}
+              >
                 <span className="meter-num">{group.items.length}</span>
                 <span className="meter-name">{lang === "zh" ? group.zh : group.en}</span>
-              </a>
+              </button>
             ))}
           </div>
         </div>
-        {paperGroups.map((group) => (
-          <div className="paper-group" key={group.id} id={`papers-${group.id}`}>
-            <h3 className="honor-label">{lang === "zh" ? group.zh : group.en}</h3>
-            <div className="output-list">
-              {group.items.map((paper) => {
-                const href = paper.href || `/research#paper-${paper.id}`;
-                const title = t(paper.title);
-                const heading = href.startsWith("/") ? (
-                  <Link to={href}>{title}</Link>
-                ) : (
-                  <a href={href} target="_blank" rel="noreferrer">
-                    {title}
-                  </a>
-                );
-                return (
-                  <article className="output" key={paper.id}>
-                    <h3>{heading}</h3>
-                    <p>{t(paper.authors)}</p>
-                    <p>
-                      {paper.year} {t(paper.venue)}
-                    </p>
-                    <p>{t(paper.role)}</p>
-                  </article>
-                );
-              })}
+        <div
+          className={`paper-reveal${activePaperId ? " is-open" : ""}`}
+          id="papers-panel"
+          ref={paperPanelRef}
+          aria-hidden={!activePaperId}
+        >
+          {visiblePaperGroup && (
+            <div className="paper-reveal-body" key={visiblePaperGroup.id}>
+              <h3 className="honor-label">{lang === "zh" ? visiblePaperGroup.zh : visiblePaperGroup.en}</h3>
+              <div className="output-list">
+                {visiblePaperGroup.items.map((paper) => {
+                  const href = paper.href || `/research#paper-${paper.id}`;
+                  const title = t(paper.title);
+                  const heading = href.startsWith("/") ? (
+                    <Link to={href}>{title}</Link>
+                  ) : (
+                    <a href={href} target="_blank" rel="noreferrer">
+                      {title}
+                    </a>
+                  );
+                  return (
+                    <article className="output" key={paper.id}>
+                      <h3>{heading}</h3>
+                      <p>{t(paper.authors)}</p>
+                      <p>
+                        {paper.year} {t(paper.venue)}
+                      </p>
+                      <p>{t(paper.role)}</p>
+                    </article>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          )}
+        </div>
       </section>
 
       <section className="block" id="awards" aria-labelledby="awards-title">
