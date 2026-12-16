@@ -72,7 +72,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   gap: 28px;
-  width: min(1800px, calc(100% - 128px));
+  width: min(1120px, calc(100% - 128px));
   min-height: 56px;
   margin-left: 64px;
   margin-right: auto;
@@ -159,78 +159,31 @@ img { max-width: 100%; display: block; }
 }
 
 .shell {
-  width: min(1800px, calc(100% - 128px));
+  width: min(1120px, calc(100% - 128px));
   margin-left: 64px;
   margin-right: auto;
 }
 
-.dossier-open {
-  display: flex;
-  align-items: flex-start;
-  gap: 72px;
-  padding-top: 40px;
-}
-
-.dossier-open-main { flex: 1; min-width: 0; }
-
-.dossier-side { width: 260px; flex: none; }
-
-.side-label {
-  margin: 4px 0 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.side-links {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.side-links a {
-  display: block;
-  padding: 3px 0;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.side-links a:hover { color: var(--accent); }
-
-.dossier-side .skill-list { margin-top: 22px; }
-
-.dossier-side .skill-list > div {
-  grid-template-columns: 1fr;
-  gap: 2px;
-}
-
-.dossier-side .qr-card { margin: 22px 0 0; }
-
-.dossier-side .qr-card img { width: 96px; height: 96px; }
-
-.dossier-side .qr-card figcaption { text-align: left; }
-
-.dossier-open .block { margin-top: 36px; }
-
 .dossier-id {
   display: grid;
-  grid-template-columns: 148px minmax(0, 1fr);
-  gap: 28px;
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: 22px;
   align-items: start;
+  padding-top: 36px;
 }
 
 .dossier-id img {
-  width: 148px;
-  aspect-ratio: 4 / 5;
+  width: 128px;
+  aspect-ratio: 1;
   object-fit: cover;
-  object-position: center 12%;
+  object-position: center 18%;
   background: var(--paper-2);
 }
 
 .dossier-id h1 {
   margin: 0;
   font-size: 32px;
-  font-weight: 560;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -251,12 +204,59 @@ img { max-width: 100%; display: block; }
   line-height: 1.6;
 }
 
-.dossier-mail {
+.dossier-unit { color: var(--accent); }
+
+.dossier-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 18px;
-  margin: 12px 0 0;
+  align-items: baseline;
+  gap: 6px 18px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
 }
+
+.dossier-contact p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dossier-contact a { color: var(--accent); font-size: 15px; }
+
+.profile-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px 64px;
+  margin-top: 36px;
+}
+
+.profile-split h2 { font-weight: 400; font-size: 26px; }
+
+.appoint { padding: 12px 0; border-bottom: 1px solid var(--line); }
+
+.appoint h3 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Source Serif 4", serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.appoint p { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+.output { padding: 16px 0; border-bottom: 1px solid var(--line); }
+
+.output h3 {
+  margin: 0 0 6px;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.output p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.output a:hover { color: var(--accent); }
 
 .dossier-toc {
   display: flex;
@@ -276,10 +276,10 @@ img { max-width: 100%; display: block; }
 .dossier-toc a:hover { color: var(--accent); }
 
 .dossier h2 {
-  margin: 0 0 8px;
+  margin: 0 0 12px;
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  font-size: 22px;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 400;
   letter-spacing: 0;
 }
 
@@ -298,9 +298,9 @@ img { max-width: 100%; display: block; }
   line-height: 1.65;
 }
 
-.dossier-qr {
-  margin: 48px 0 28px;
-}
+.dossier-qr { margin: 36px 0 28px; }
+
+.dossier-qr img { width: 96px; height: 96px; }
 
 .dossier-qr figcaption { text-align: left; }
 
@@ -770,7 +770,7 @@ img { max-width: 100%; display: block; }
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  width: min(1800px, calc(100% - 128px));
+  width: min(1120px, calc(100% - 128px));
   margin-left: 64px;
   margin-right: auto;
   padding: 8px 0 32px;
@@ -1164,20 +1164,11 @@ img { max-width: 100%; display: block; }
     height: 40px;
   }
 
-  .dossier-open {
-    flex-direction: column;
-    gap: 28px;
-    padding-top: 24px;
-  }
-
-  .dossier-side { width: 100%; }
-
-  .dossier-id {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 16px;
-  }
+  .dossier-id { padding-top: 24px; }
 
   .dossier-id img { width: 96px; }
+
+  .profile-split { grid-template-columns: 1fr; gap: 32px; }
   .dossier-id h1 { font-size: 26px; }
   .dossier-id h1 span { display: block; margin: 2px 0 0; }
 

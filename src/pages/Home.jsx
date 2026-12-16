@@ -60,60 +60,47 @@ export default function Home() {
 
   return (
     <div className="shell dossier">
-      <div className="dossier-open">
-        <div className="dossier-open-main">
-          <header className="dossier-id">
-            <img src={profile.portrait} alt={t(profile.name)} />
-            <div>
-              <h1>
-                {lang === "zh" ? profile.name.zh : profile.name.en}
-                <span>{secondaryName}</span>
-              </h1>
-              <div className="dossier-lines">
-                <p>
-                  {t(path[0].title)}
-                  <span className="now-tag">{t(ui.current)}</span>
-                </p>
-                <p>{t(profile.org)}</p>
-                <p>{t(profile.post)}</p>
-              </div>
-              <p className="dossier-mail">
-                <a className="line-link" href={`mailto:${profile.email}`}>
-                  {profile.email}
-                </a>
-                {profile.github ? (
-                  <a className="line-link" href={profile.github} target="_blank" rel="noreferrer">
-                    GitHub
-                  </a>
-                ) : null}
-              </p>
-            </div>
-          </header>
-
-          <nav className="dossier-toc" aria-label={lang === "zh" ? "本页目录" : "On this page"}>
-            {toc.map(([label, id, count]) => (
-              <a key={id} href={`#${id}`}>
-                {t(label)}
-                {count ? <span> ({count})</span> : null}
-              </a>
-            ))}
-          </nav>
-
-          <section className="block" id="bio" aria-labelledby="bio-title">
-            <h2 id="bio-title">{t(ui.bioTitle)}</h2>
-            <p className="lede">{t(profile.lede)}</p>
-          </section>
+      <header className="dossier-id">
+        <img src={profile.portrait} alt={t(profile.name)} />
+        <div>
+          <h1>
+            {lang === "zh" ? profile.name.zh : profile.name.en}
+            <span>{secondaryName}</span>
+          </h1>
+          <div className="dossier-lines">
+            <p>
+              {t(path[0].title)}
+              <span className="now-tag">{t(ui.current)}</span>
+            </p>
+            <p className="dossier-unit">{t(profile.org)}</p>
+            <p className="dossier-unit">{t(profile.post)}</p>
+          </div>
         </div>
+      </header>
 
-        <aside className="dossier-side">
-          <p className="side-label">{t(ui.glanceLabel)}</p>
-          <ul className="side-links">
-            {research.tracks.map((track) => (
-              <li key={track.index}>
-                <a href="#tracks">{t(track.title)}</a>
-              </li>
-            ))}
-          </ul>
+      <div className="dossier-contact">
+        <p>{lang === "zh" ? "邮箱" : "Email"}</p>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        {profile.github ? (
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        ) : null}
+      </div>
+
+      <nav className="dossier-toc" aria-label={lang === "zh" ? "本页目录" : "On this page"}>
+        {toc.map(([label, id, count]) => (
+          <a key={id} href={`#${id}`}>
+            {t(label)}
+            {count ? <span> ({count})</span> : null}
+          </a>
+        ))}
+      </nav>
+
+      <section className="profile-split">
+        <div id="bio">
+          <h2 id="bio-title">{t(ui.bioTitle)}</h2>
+          <p className="lede">{t(profile.lede)}</p>
           <dl className="skill-list">
             {profile.skills.map((item) => (
               <div key={item.label.en}>
@@ -122,24 +109,17 @@ export default function Home() {
               </div>
             ))}
           </dl>
-          <figure className="qr-card">
-            <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="96" height="96" />
-            <figcaption>{t(ui.qrNote)}</figcaption>
-          </figure>
-        </aside>
-      </div>
-
-      <section className="block" id="path" aria-labelledby="path-title">
-        <h2 id="path-title">{t(ui.pathTitle)}</h2>
-        <div className="path-board">
+        </div>
+        <div id="path">
+          <h2 id="path-title">{t(ui.pathTitle)}</h2>
           {path.map((item) => (
-            <article className="path-card" key={item.title.en}>
-              <time>{t(item.period)}</time>
+            <article className="appoint" key={item.title.en}>
               <h3>
                 {t(item.title)}
                 {item.current ? <span className="now-tag">{t(ui.current)}</span> : null}
               </h3>
               <p>{t(item.org)}</p>
+              <p>{t(item.period)}</p>
             </article>
           ))}
         </div>
@@ -176,20 +156,28 @@ export default function Home() {
 
       <section className="block" id="papers" aria-labelledby="papers-title">
         <h2 id="papers-title">{t(ui.papersTitle)}</h2>
-        <div className="news-list">
-          {listedPapers.map((paper) => (
-            <Record
-              key={paper.id}
-              time={String(paper.year)}
-              title={t(paper.title)}
-              text={
-                lang === "zh"
-                  ? `${t(paper.authors)}。${t(paper.venue)}。${t(paper.role)}`
-                  : `${t(paper.authors)}. ${t(paper.venue)}. ${t(paper.role)}`
-              }
-              href={paper.href || `/research#paper-${paper.id}`}
-            />
-          ))}
+        <div className="output-list">
+          {listedPapers.map((paper) => {
+            const href = paper.href || `/research#paper-${paper.id}`;
+            const title = t(paper.title);
+            const meta =
+              lang === "zh"
+                ? `${t(paper.authors)}，${paper.year}。${t(paper.venue)}。${t(paper.role)}`
+                : `${t(paper.authors)}, ${paper.year}. ${t(paper.venue)}. ${t(paper.role)}`;
+            const heading = href.startsWith("/") ? (
+              <Link to={href}>{title}</Link>
+            ) : (
+              <a href={href} target="_blank" rel="noreferrer">
+                {title}
+              </a>
+            );
+            return (
+              <article className="output" key={paper.id}>
+                <h3>{heading}</h3>
+                <p>{meta}</p>
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -260,6 +248,10 @@ export default function Home() {
         </div>
       </section>
 
+      <figure className="qr-card dossier-qr">
+        <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="96" height="96" />
+        <figcaption>{t(ui.qrNote)}</figcaption>
+      </figure>
     </div>
   );
 }
