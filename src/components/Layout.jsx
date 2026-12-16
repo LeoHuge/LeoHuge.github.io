@@ -2,7 +2,7 @@ import { useLayoutEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { profile, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
-import { GitHub, Mail, MenuIcon, Orcid } from "./Icons.jsx";
+import { MenuIcon } from "./Icons.jsx";
 
 const titles = {
   "/": ui.pages.home,
@@ -44,92 +44,44 @@ export default function Layout() {
     </NavLink>
   ));
 
+  const displayName = lang === "zh" ? profile.name.zh : profile.name.en;
+
   return (
     <div className="app-frame">
       <a className="skip-link" href="#content">
         {t(ui.skip)}
       </a>
-      <aside className={open ? "spine is-open" : "spine"}>
-        <div className="spine-top">
-          <button
-            className="spine-close"
-            type="button"
-            aria-label={lang === "zh" ? "关闭菜单" : "Close menu"}
-            onClick={() => setOpen(false)}
-          >
-            <MenuIcon open />
-          </button>
-        </div>
-        <img className="spine-photo" src={profile.portrait} alt={t(profile.name)} />
-        <p className="spine-name">
-          {lang === "zh" ? (
-            <>
-              {profile.name.zh}
-              <span className="spine-name-en">{profile.nameLatin}</span>
-            </>
-          ) : (
-            <>
-              {profile.name.en}
-              <span className="spine-name-en">{profile.name.zh}</span>
-            </>
-          )}
-        </p>
-        <p className="spine-role">{t(profile.role)}</p>
-        <p className="spine-org">{t(profile.org)}</p>
-        <p className="spine-org">{t(profile.post)}</p>
-        <nav aria-label={lang === "zh" ? "主导航" : "Primary"}>{links}</nav>
-        <div className="spine-foot">
-          <button
-            className="language-button"
-            type="button"
-            aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
-            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
-          >
-            <span className={lang === "zh" ? "on" : undefined}>中文</span>
-            <span className={lang === "en" ? "on" : undefined}>EN</span>
-          </button>
-          <div className="spine-links">
-            <a href={`mailto:${profile.email}`} aria-label="Email">
-              <Mail />
-            </a>
-            {profile.orcid && (
-              <a href={profile.orcid} target="_blank" rel="noreferrer" aria-label="ORCID">
-                <Orcid />
-              </a>
-            )}
-            {profile.github && (
-              <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
-                <GitHub />
-              </a>
-            )}
+      <header className="mast">
+        <div className="mast-row">
+          <Link to="/" className="mast-name">
+            {displayName}
+          </Link>
+          <nav className={open ? "mast-nav is-open" : "mast-nav"} aria-label={lang === "zh" ? "主导航" : "Primary"}>
+            {links}
+          </nav>
+          <div className="mast-tools">
+            <button
+              className="language-button"
+              type="button"
+              aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
+              onClick={() => setLang(lang === "zh" ? "en" : "zh")}
+            >
+              <span className={lang === "zh" ? "on" : undefined}>中文</span>
+              <span className={lang === "en" ? "on" : undefined}>EN</span>
+            </button>
+            <button
+              className="menu-button"
+              type="button"
+              aria-expanded={open}
+              aria-label={open ? (lang === "zh" ? "关闭菜单" : "Close menu") : lang === "zh" ? "打开菜单" : "Open menu"}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <MenuIcon open={open} />
+            </button>
           </div>
         </div>
-      </aside>
-
+      </header>
       <div className="sheet">
-        <header className="mobile-bar">
-          <Link to="/" className="mobile-name">
-            {lang === "zh" ? profile.name.zh : `${profile.name.en} ${profile.name.zh}`}
-          </Link>
-          <button
-            className="language-button light"
-            type="button"
-            aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
-            onClick={() => setLang(lang === "zh" ? "en" : "zh")}
-          >
-            <span className={lang === "zh" ? "on" : undefined}>中</span>
-            <span className={lang === "en" ? "on" : undefined}>EN</span>
-          </button>
-          <button
-            className="menu-button"
-            type="button"
-            aria-expanded={open}
-            aria-label={open ? "Close menu" : "Open menu"}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <MenuIcon open={open} />
-          </button>
-        </header>
         <main id="content" className="arrive" key={location.pathname}>
           <Outlet />
         </main>

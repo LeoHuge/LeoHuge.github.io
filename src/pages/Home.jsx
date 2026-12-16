@@ -1,118 +1,124 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { grants, honors, newsColumns, path, profile, research, service, ui } from "../data/site.js";
+import { grants, honors, newsColumns, papers, path, profile, research, service, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
 import TrackPapers from "../components/TrackPapers.jsx";
 
+function Record({ time, title, text, href }) {
+  const inner = (
+    <>
+      <time>{time}</time>
+      <div>
+        <h3>{title}</h3>
+        {text ? <p>{text}</p> : null}
+      </div>
+    </>
+  );
+  if (href?.startsWith("/")) {
+    return (
+      <Link className="news-card" to={href}>
+        {inner}
+      </Link>
+    );
+  }
+  if (href) {
+    return (
+      <a className="news-card" href={href} target="_blank" rel="noreferrer">
+        {inner}
+      </a>
+    );
+  }
+  return <article className="news-card">{inner}</article>;
+}
+
+function honorLine(item, lang, t) {
+  const grade = t(item.grade);
+  const note = t(item.note);
+  const parts = grade.split(/[·、]/).map((part) => part.trim()).filter(Boolean);
+  const covered = parts.length > 0 && parts.every((part) => note.includes(part));
+  return covered ? note : lang === "zh" ? `${grade}。${note}` : `${grade}. ${note}`;
+}
+
 export default function Home() {
   const { lang, t } = useI18n();
-  const [newsIndex, setNewsIndex] = useState(0);
-  const [newsSwap, setNewsSwap] = useState(false);
-  const headline = profile.headline[lang];
-  const newsColumn = newsColumns[newsIndex];
+  const awardCount = Object.values(honors).reduce((sum, list) => sum + list.length, 0);
+  const fieldwork = newsColumns.find((column) => column.title.en === "Fieldwork");
+  const organizing = newsColumns.find((column) => column.title.en === "Organizing");
+  const listedPapers = [...papers].sort((a, b) => b.year - a.year);
+  const secondaryName = lang === "zh" ? profile.nameLatin : profile.name.zh;
 
-  function selectNews(index) {
-    if (index === newsIndex) return;
-    setNewsSwap(true);
-    setNewsIndex(index);
-  }
+  const toc = [
+    [ui.bioTitle, "bio"],
+    [ui.pathTitle, "path", path.length],
+    [ui.glanceLabel, "tracks", research.tracks.length],
+    [ui.projectsShort, "projects", grants.length],
+    [ui.papersTitle, "papers", papers.length],
+    [ui.awardsTitle, "awards", awardCount],
+    [ui.serviceShort, "service", service.length],
+    [fieldwork.title, "fieldwork", fieldwork.items.length],
+    [organizing.title, "organizing", organizing.items.length],
+  ];
 
   return (
-    <div className="shell">
-      <section className="opening">
-        <h1>
-          {headline[0]}
-          <span>{headline[1]}</span>
-        </h1>
-        <p className="lede">{t(profile.lede)}</p>
-      </section>
-
-      <section className="theme-board" aria-label={t(ui.glanceLabel)}>
-        {research.tracks.map((track) => (
-          <article key={track.index}>
-            <h2>{t(track.title)}</h2>
-            <TrackPapers paperIds={track.paperIds} lang={lang} className="theme-papers" />
-          </article>
-        ))}
-      </section>
-      <dl className="skill-list">
-        {profile.skills.map((item) => (
-          <div key={item.label.en}>
-            <dt>{t(item.label)}</dt>
-            <dd>{t(item.text)}</dd>
+    <div className="shell dossier">
+      <header className="dossier-id">
+        <img src={profile.portrait} alt={t(profile.name)} />
+        <div>
+          <h1>
+            {lang === "zh" ? profile.name.zh : profile.name.en}
+            <span>{secondaryName}</span>
+          </h1>
+          <div className="dossier-lines">
+            <p>
+              {t(path[0].title)}
+              <span className="now-tag">{t(ui.current)}</span>
+            </p>
+            <p>{t(profile.org)}</p>
+            <p>{t(profile.post)}</p>
           </div>
-        ))}
-      </dl>
-
-      <section className="block" aria-labelledby="news-title">
-        <header className="runhead news-head">
-          <h2 id="news-title">{t(ui.newsTitle)}</h2>
-          <div className="chips" role="tablist" aria-label={t(ui.newsTitle)}>
-            {newsColumns.map((column, index) => (
-              <button
-                key={column.title.en}
-                className={index === newsIndex ? "chip on" : "chip"}
-                type="button"
-                role="tab"
-                aria-selected={index === newsIndex}
-                onClick={() => selectNews(index)}
-              >
-                {t(column.title)}
-              </button>
-            ))}
-          </div>
-        </header>
-        <div
-          className={newsSwap ? "news-list is-swap" : "news-list"}
-          role="tabpanel"
-          key={newsColumn.title.en}
-          onAnimationEnd={() => setNewsSwap(false)}
-        >
-          {newsColumn.items.map((item) => {
-            const key = `${item.date}-${item.title.zh}`;
-            const body = (
-              <>
-                <time dateTime={item.date.replaceAll(".", "-")}>{item.date}</time>
-                <div>
-                  <h3>{t(item.title)}</h3>
-                  <p>{t(item.text)}</p>
-                </div>
-              </>
-            );
-            if (item.href?.startsWith("/")) {
-              return (
-                <Link className="news-card" to={item.href} key={key}>
-                  {body}
-                </Link>
-              );
-            }
-            if (item.href) {
-              return (
-                <a className="news-card" href={item.href} key={key} target="_blank" rel="noreferrer">
-                  {body}
-                </a>
-              );
-            }
-            return (
-              <article className="news-card" key={key}>
-                {body}
-              </article>
-            );
-          })}
+          <p className="dossier-mail">
+            <a className="line-link" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            {profile.github ? (
+              <a className="line-link" href={profile.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+            ) : null}
+          </p>
         </div>
+      </header>
+
+      <nav className="dossier-toc" aria-label={lang === "zh" ? "本页目录" : "On this page"}>
+        {toc.map(([label, id, count]) => (
+          <a key={id} href={`#${id}`}>
+            {t(label)}
+            {count ? <span> ({count})</span> : null}
+          </a>
+        ))}
+      </nav>
+
+      <section className="block" id="bio" aria-labelledby="bio-title">
+        <h2 id="bio-title">{t(ui.bioTitle)}</h2>
+        <p className="lede">{t(profile.lede)}</p>
+        <dl className="skill-list">
+          {profile.skills.map((item) => (
+            <div key={item.label.en}>
+              <dt>{t(item.label)}</dt>
+              <dd>{t(item.text)}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="block" aria-labelledby="path-title">
-        <header className="runhead">
-          <h2 id="path-title">{t(ui.pathTitle)}</h2>
-        </header>
+      <section className="block" id="path" aria-labelledby="path-title">
+        <h2 id="path-title">{t(ui.pathTitle)}</h2>
         <div className="path-board">
           {path.map((item) => (
-            <article className={item.current ? "path-card current" : "path-card"} key={item.title.en}>
+            <article className="path-card" key={item.title.en}>
               <time>{t(item.period)}</time>
               <h3>
                 {t(item.title)}
-                {item.current && <span className="now-tag">{t(ui.current)}</span>}
+                {item.current ? <span className="now-tag">{t(ui.current)}</span> : null}
               </h3>
               <p>{t(item.org)}</p>
             </article>
@@ -120,11 +126,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" aria-labelledby="grants-title">
-        <header className="runhead">
-          <h2 id="grants-title">{t(ui.grantsTitle)}</h2>
-          <span>{t(ui.grantsKicker)}</span>
-        </header>
+      <section className="block" id="tracks" aria-labelledby="tracks-title">
+        <h2 id="tracks-title">{t(ui.glanceLabel)}</h2>
+        <div className="theme-board">
+          {research.tracks.map((track) => (
+            <article key={track.index}>
+              <h3>{t(track.title)}</h3>
+              <p>{t(track.text)}</p>
+              <TrackPapers paperIds={track.paperIds} lang={lang} className="theme-papers" />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="block" id="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">{t(ui.projectsShort)}</h2>
         <div className="grant-list">
           {grants.map((item) => (
             <article key={item.id}>
@@ -139,11 +155,27 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="block" aria-labelledby="honors-title">
-        <header className="runhead">
-          <h2 id="honors-title">{t(ui.honorsTitle)}</h2>
-          <span>{t(ui.honorsKicker)}</span>
-        </header>
+      <section className="block" id="papers" aria-labelledby="papers-title">
+        <h2 id="papers-title">{t(ui.papersTitle)}</h2>
+        <div className="news-list">
+          {listedPapers.map((paper) => (
+            <Record
+              key={paper.id}
+              time={String(paper.year)}
+              title={t(paper.title)}
+              text={
+                lang === "zh"
+                  ? `${t(paper.authors)}。${t(paper.venue)}。${t(paper.role)}`
+                  : `${t(paper.authors)}. ${t(paper.venue)}. ${t(paper.role)}`
+              }
+              href={paper.href || `/research#paper-${paper.id}`}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="block" id="awards" aria-labelledby="awards-title">
+        <h2 id="awards-title">{t(ui.awardsTitle)}</h2>
         {[
           [ui.researchHonors, honors.research],
           [ui.teachingHonors, honors.teaching],
@@ -153,44 +185,22 @@ export default function Home() {
           <div key={label.en}>
             <h3 className="honor-label">{t(label)}</h3>
             <div className="news-list">
-              {items.map((item) => {
-                const grade = t(item.grade);
-                const note = t(item.note);
-                const parts = grade.split(/[·、]/).map((part) => part.trim()).filter(Boolean);
-                const covered = parts.length > 0 && parts.every((part) => note.includes(part));
-                const line = covered ? note : lang === "zh" ? `${grade}。${note}` : `${grade}. ${note}`;
-                const inner = (
-                  <>
-                    <time>{item.year}</time>
-                    <div>
-                      <h3>{t(item.title)}</h3>
-                      <p>{line}</p>
-                    </div>
-                  </>
-                );
-                const key = `${item.year}-${item.kind.zh}-${item.grade.zh}-${item.title.zh}`;
-                if (item.href?.startsWith("/")) {
-                  return (
-                    <Link className="news-card" to={item.href} key={key}>
-                      {inner}
-                    </Link>
-                  );
-                }
-                return (
-                  <article className="news-card" key={key}>
-                    {inner}
-                  </article>
-                );
-              })}
+              {items.map((item) => (
+                <Record
+                  key={`${item.year}-${item.grade.zh}-${item.title.zh}`}
+                  time={item.year}
+                  title={t(item.title)}
+                  text={honorLine(item, lang, t)}
+                  href={item.href}
+                />
+              ))}
             </div>
           </div>
         ))}
       </section>
 
-      <section className="block" aria-labelledby="service-title">
-        <header className="runhead">
-          <h2 id="service-title">{t(ui.serviceTitle)}</h2>
-        </header>
+      <section className="block" id="service" aria-labelledby="service-title">
+        <h2 id="service-title">{t(ui.serviceShort)}</h2>
         <div className="service-grid">
           {service.map((item) => (
             <article key={item.title.en}>
@@ -201,18 +211,40 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact-panel" id="contact">
-        <div>
-          <h2>{ui.connectTitle[lang][0]}</h2>
-          <a className="line-link" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
+      <section className="block" id="fieldwork" aria-labelledby="fieldwork-title">
+        <h2 id="fieldwork-title">{t(fieldwork.title)}</h2>
+        <div className="news-list">
+          {fieldwork.items.map((item) => (
+            <Record
+              key={`${item.date}-${item.title.zh}`}
+              time={item.date}
+              title={t(item.title)}
+              text={t(item.text)}
+              href={item.href}
+            />
+          ))}
         </div>
-        <figure className="qr-card">
-          <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="148" height="148" />
-          <figcaption>{t(ui.qrNote)}</figcaption>
-        </figure>
       </section>
+
+      <section className="block" id="organizing" aria-labelledby="organizing-title">
+        <h2 id="organizing-title">{t(organizing.title)}</h2>
+        <div className="news-list">
+          {organizing.items.map((item) => (
+            <Record
+              key={`${item.date}-${item.title.zh}`}
+              time={item.date}
+              title={t(item.title)}
+              text={t(item.text)}
+              href={item.href}
+            />
+          ))}
+        </div>
+      </section>
+
+      <figure className="qr-card dossier-qr">
+        <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="148" height="148" />
+        <figcaption>{t(ui.qrNote)}</figcaption>
+      </figure>
     </div>
   );
 }
