@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useLayoutEffect, useState } from "react";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { profile, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
 import { GitHub, Mail, MenuIcon, Orcid } from "./Icons.jsx";
@@ -12,18 +12,10 @@ const titles = {
   "/blog": ui.pages.blog,
 };
 
-const VEIL_MS = 640;
-const SWAP_AT = 320;
-
 export default function Layout() {
   const { lang, setLang, t } = useI18n();
   const location = useLocation();
-  const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [turning, setTurning] = useState(false);
-  const timers = useRef([]);
-
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   useLayoutEffect(() => {
     setOpen(false);
@@ -46,33 +38,6 @@ export default function Layout() {
     window.scrollTo(0, 0);
   }, [location, lang]);
 
-  function turn(to) {
-    timers.current.forEach(clearTimeout);
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      navigate(to);
-      return;
-    }
-    setOpen(false);
-    setTurning(true);
-    timers.current = [
-      window.setTimeout(() => navigate(to), SWAP_AT),
-      window.setTimeout(() => setTurning(false), VEIL_MS),
-    ];
-  }
-
-  function onClickCapture(event) {
-    if (event.defaultPrevented || event.button !== 0) return;
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest("a");
-    if (!link || !link.href || link.target === "_blank" || link.hasAttribute("download")) return;
-    const url = new URL(link.href);
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === location.pathname && url.search === location.search) return;
-    event.preventDefault();
-    turn(url.pathname + url.search + url.hash);
-  }
-
   const links = ui.nav.map((item) => (
     <NavLink key={item.to} to={item.to} end={item.to === "/"}>
       {item[lang]}
@@ -80,7 +45,7 @@ export default function Layout() {
   ));
 
   return (
-    <div className="app-frame" onClickCapture={onClickCapture}>
+    <div className="app-frame">
       <a className="skip-link" href="#content">
         {t(ui.skip)}
       </a>
@@ -143,7 +108,7 @@ export default function Layout() {
         </div>
       </aside>
 
-      <div className={turning ? "sheet is-turning" : "sheet"} aria-busy={turning}>
+      <div className="sheet">
         <header className="mobile-bar">
           <Link to="/" className="mobile-name">
             {lang === "zh" ? profile.name.zh : `${profile.name.en} ${profile.name.zh}`}
@@ -167,7 +132,7 @@ export default function Layout() {
             <MenuIcon open={open} />
           </button>
         </header>
-        <main id="content">
+        <main id="content" className="arrive" key={location.pathname}>
           <Outlet />
         </main>
         <footer className="colophon">
