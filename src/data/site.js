@@ -8,6 +8,10 @@ export const profile = {
   nameLatin: "Huxley Xu",
   role: { zh: "博士研究生 · 人口学", en: "PhD Student · Demography" },
   org: { zh: "北京大学人口研究所", en: "Institute of Population Research, Peking University" },
+  post: {
+    zh: "中国老年学和老年医学学会志愿与公益分会办公室主任",
+    en: "Office Director, Volunteerism and Public Welfare Branch, China Association of Gerontology and Geriatrics",
+  },
   field: { zh: "时间银行与互助照料 · 老龄健康 · 医疗负担", en: "Time banks and mutual-aid care · Later-life health · Medical burden" },
   city: "BEIJING, CN",
   email: "2401111475@stu.pku.edu.cn",
@@ -681,6 +685,17 @@ export const path = [
     title: { zh: "人口学博士研究生", en: "PhD student in demography" },
     org: { zh: "北京大学人口研究所", en: "Institute of Population Research, Peking University" },
     current: true,
+  },
+  {
+    period: { zh: "2024.09至今", en: "2024.09–present" },
+    title: {
+      zh: "志愿与公益分会办公室主任",
+      en: "Office director, Volunteerism and Public Welfare Branch",
+    },
+    org: {
+      zh: "中国老年学和老年医学学会",
+      en: "China Association of Gerontology and Geriatrics",
+    },
   },
   {
     period: { zh: "2023.12—2026.09", en: "2023.12–2026.09" },

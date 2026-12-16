@@ -79,6 +79,7 @@ export default function Layout() {
         </p>
         <p className="spine-role">{t(profile.role)}</p>
         <p className="spine-org">{t(profile.org)}</p>
+        <p className="spine-org">{t(profile.post)}</p>
         <nav aria-label={lang === "zh" ? "主导航" : "Primary"}>{links}</nav>
         <div className="spine-foot">
           <button
