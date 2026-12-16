@@ -39,22 +39,22 @@ export const profile = {
     {
       label: { zh: "数据库", en: "Surveys" },
       text: {
-        zh: "熟悉 CHARLS、CFPS；了解 CLHLS、CHFS、GBD。",
-        en: "Familiar with CHARLS and CFPS; acquainted with CLHLS, CHFS, and GBD.",
+        zh: "熟悉 CHARLS、CFPS；了解 CLHLS、CHFS、GBD",
+        en: "Familiar with CHARLS and CFPS; acquainted with CLHLS, CHFS, and GBD",
       },
     },
     {
       label: { zh: "研究方法", en: "Methods" },
       text: {
-        zh: "调查微数据分析，结合问卷、访谈、平板面访与录音编码。",
-        en: "Survey microdata analysis, with questionnaires, interviews, tablet-based interviews, and audio coding.",
+        zh: "调查微数据分析，结合问卷、访谈、平板面访与录音编码",
+        en: "Survey microdata analysis, with questionnaires, interviews, tablet-based interviews, and audio coding",
       },
     },
     {
       label: { zh: "分析软件", en: "Software" },
       text: {
-        zh: "Stata、SPSS。",
-        en: "Stata and SPSS.",
+        zh: "Stata、SPSS",
+        en: "Stata and SPSS",
       },
     },
   ],
@@ -126,49 +126,49 @@ export const newsColumns = [
       {
         date: "2026.09",
         title: { zh: "从时间互助到有酬劳动：数字社会治理下银发经济发展路径的制度创新", en: "From Time Mutual Aid to Paid Labor: Institutional Innovation in the Development Path of the Silver Economy under Digital Social Governance" },
-        text: { zh: "陈功、许文虎，《北京社会科学》2026年第9期，CSSCI、北大核心、AMI，第二作者（学生第一作者）。", en: "Chen and Xu. Beijing Social Sciences, 2026(9). CSSCI, PKU Core, AMI. Second author (first student author)." },
+        text: { zh: "陈功、许文虎，《北京社会科学》2026年第9期，CSSCI、北大核心、AMI，第二作者（学生第一作者）", en: "Chen and Xu, Beijing Social Sciences, 2026(9), CSSCI, PKU Core, AMI, second author (first student author)" },
         href: "https://doi.org/10.13262/j.bjsshkxy.bjshkx.20260904",
       },
       {
         date: "2026.06",
         title: { zh: "从覆盖到诊疗：基本医疗保险如何塑造基层就医体验", en: "From coverage to care: how basic medical insurance shapes patients’ experiences of primary care in China" },
-        text: { zh: "Chufeng Xu、Wenhu Xu、Jiamin You、Gong Chen、Shuhan Miao，Frontiers in Epidemiology，2026，6: 1785586。共同第一作者、通讯作者。", en: "Xu, Xu, You, Chen, and Miao. Frontiers in Epidemiology, 2026, 6:1785586. Co-first and corresponding author." },
+        text: { zh: "Chufeng Xu、Wenhu Xu、Jiamin You、Gong Chen、Shuhan Miao，Frontiers in Epidemiology，2026，6: 1785586，共同第一作者、通讯作者", en: "Xu, Xu, You, Chen, and Miao, Frontiers in Epidemiology, 2026, 6:1785586, co-first and corresponding author" },
         href: "/research",
       },
       {
         date: "2026.05",
         title: { zh: "分级诊疗的“负担悖论”及其破解", en: "The “Burden Paradox” of Hierarchical Diagnosis and Treatment and How to Address It" },
-        text: { zh: "许文虎、由佳民、朱俊谕、陈功，《辽宁大学学报（哲学社会科学版）》，CSSCI、AMI，第一作者。", en: "Xu, You, Zhu, and Chen. Journal of Liaoning University. CSSCI, AMI. First author." },
+        text: { zh: "许文虎、由佳民、朱俊谕、陈功，《辽宁大学学报（哲学社会科学版）》，CSSCI、AMI，第一作者", en: "Xu, You, Zhu, and Chen, Journal of Liaoning University, CSSCI, AMI, first author" },
         href: "/research",
       },
       {
         date: "2026.01",
         title: { zh: "日本“极限村落”治理实践与启示", en: "Japan’s “Marginal Villages”: Governance Practices and Implications" },
-        text: { zh: "许文虎、陈功，《世界农业》，CSSCI、AMI，第一作者。", en: "Xu and Chen. World Agriculture. CSSCI, AMI. First author." },
+        text: { zh: "许文虎、陈功，《世界农业》，CSSCI、AMI，第一作者", en: "Xu and Chen, World Agriculture, CSSCI, AMI, first author" },
         href: "/research",
       },
       {
         date: "2025.08",
         title: { zh: "中国中老年人全因死亡的社会人口学与健康相关风险因素", en: "A Cohort of Sociodemographic and Health-Related Risk Factors for All-Cause Mortality in Middle-Aged and Older Adults in China" },
-        text: { zh: "Wenhu Xu、Hang Zhu、Yutian Chen、Qianyi Zhang、Zhinan Liu、Gong Chen，Healthcare，2025，13(17): 2104，第一作者。", en: "Xu, Zhu, Chen, Zhang, Liu, and Chen. Healthcare, 2025, 13(17), 2104. First author." },
+        text: { zh: "Wenhu Xu、Hang Zhu、Yutian Chen、Qianyi Zhang、Zhinan Liu、Gong Chen，Healthcare，2025，13(17): 2104，第一作者", en: "Xu, Zhu, Chen, Zhang, Liu, and Chen, Healthcare, 2025, 13(17), 2104, first author" },
         href: "/research",
       },
       {
         date: "2025.08",
         title: { zh: "人工智能驱动“时间储蓄”创新", en: "AI-Driven Innovation in “Time Savings”" },
-        text: { zh: "陈功、许文虎、陈昱天，《中国人口报》，2025年8月13日，第二作者。", en: "Chen, Xu, and Chen. China Population News, 13 August 2025. Second author." },
+        text: { zh: "陈功、许文虎、陈昱天，《中国人口报》，2025年8月13日，第二作者", en: "Chen, Xu, and Chen, China Population News, 13 August 2025, second author" },
         href: "https://jkb.com.cn/rkb/lilun/2025/0813/504991.html",
       },
       {
         date: "2025.03",
         title: { zh: "时间之流的力量：东营时间银行作为社会治理创新与养老服务的桥梁", en: "The Power of Time Flow: Dongying’s Time Banking as a Bridge between Social Governance Innovation and Elderly Care" },
-        text: { zh: "Qianyi Zhang、Wenhu Xu、Yimeng Peng、Gong Chen，CDSD 2024 会议论文，第二作者。", en: "Zhang, Xu, Peng, and Chen. CDSD 2024 proceedings. Second author." },
+        text: { zh: "Qianyi Zhang、Wenhu Xu、Yimeng Peng、Gong Chen，CDSD 2024 会议论文，第二作者", en: "Zhang, Xu, Peng, and Chen, CDSD 2024 proceedings, second author" },
         href: "https://doi.org/10.2991/978-2-38476-380-1_50",
       },
       {
         date: "2025.01",
         title: { zh: "以渐进式延迟退休释放人才红利", en: "Releasing the Talent Dividend through Gradual Delayed Retirement" },
-        text: { zh: "陈功、许文虎、陈昱天，《中国人口报》，2025年1月23日，第二作者。", en: "Chen, Xu, and Chen. China Population News, 23 January 2025. Second author." },
+        text: { zh: "陈功、许文虎、陈昱天，《中国人口报》，2025年1月23日，第二作者", en: "Chen, Xu, and Chen, China Population News, 23 January 2025, second author" },
         href: "https://jkb.com.cn/rkb/lilun/2025/0123/500568.html",
       },
     ],
@@ -179,25 +179,25 @@ export const newsColumns = [
       {
         date: "2026.10",
         title: { zh: "AI for Community：基于社工研究生实践课程的数智化社区治理模式探索", en: "AI for Community: Exploring a Digital-Intelligent Community Governance Model Based on a Social Work Graduate Practice Course" },
-        text: { zh: "陈功、李玥、许文虎、陈昱天。中国专业学位案例中心2024年度主题案例，已结项。", en: "Chen, Li, Xu, and Chen. 2024 theme case of the China Professional Degree Case Center. Closed." },
+        text: { zh: "陈功、李玥、许文虎、陈昱天，中国专业学位案例中心2024年度主题案例，已结项", en: "Chen, Li, Xu, and Chen, 2024 theme case of the China Professional Degree Case Center, closed" },
         href: "/teaching",
       },
       {
         date: "2025.11",
         title: { zh: "AI for Community 2.0：人物画像驱动的社会工作精准化劳动教育转型", en: "AI for Community 2.0: Persona-Driven Transformation of Precision Labor Education in Social Work" },
-        text: { zh: "陈功、许文虎、张宇庭、蒋清华。北京大学第八届创新教学论文，一等奖。", en: "Chen, Xu, Zhang, and Jiang. Eighth PKU innovative teaching paper. First prize." },
+        text: { zh: "陈功、许文虎、张宇庭、蒋清华，北京大学第八届创新教学论文，一等奖", en: "Chen, Xu, Zhang, and Jiang, eighth PKU innovative teaching paper, first prize" },
         href: "/teaching",
       },
       {
         date: "2024.12",
         title: { zh: "AI for Community：基于社工研究生实践课程的数智化社区治理模式探索", en: "AI for Community: Exploring a Digital-Intelligent Community Governance Model Based on a Social Work Graduate Practice Course" },
-        text: { zh: "陈功、许文虎、陈昱天、李玥。北京大学第七届创新教学论文，一等奖。", en: "Chen, Xu, Chen, and Li. Seventh PKU innovative teaching paper. First prize." },
+        text: { zh: "陈功、许文虎、陈昱天、李玥，北京大学第七届创新教学论文，一等奖", en: "Chen, Xu, Chen, and Li, seventh PKU innovative teaching paper, first prize" },
         href: "/teaching",
       },
       {
         date: "2024.12",
         title: { zh: "基于人本视角的社工实践教学方案：交互式系统在多元社会治理中的应用", en: "A Human-Centered Scheme for Social Work Practice Teaching: Interactive Systems in Plural Social Governance" },
-        text: { zh: "刘尚君、陈功、许文虎、缪姝涵。北京大学第七届创新教学论文，二等奖。", en: "Liu, Chen, Xu, and Miao. Seventh PKU innovative teaching paper. Second prize." },
+        text: { zh: "刘尚君、陈功、许文虎、缪姝涵，北京大学第七届创新教学论文，二等奖", en: "Liu, Chen, Xu, and Miao, seventh PKU innovative teaching paper, second prize" },
         href: "/teaching",
       },
     ],
@@ -254,8 +254,8 @@ export const newsColumns = [
         date: "2025.07",
         title: { zh: "解码八闽暑期实践", en: "Fujian summer fieldwork" },
         text: {
-          zh: "北京大学解码八闽暑期社会实践队领队。",
-          en: "Led Peking University’s summer fieldwork team in Fujian.",
+          zh: "北京大学解码八闽暑期社会实践队领队",
+          en: "Led Peking University’s summer fieldwork team in Fujian",
         },
         href: "",
       },
@@ -263,8 +263,8 @@ export const newsColumns = [
         date: "2024.07",
         title: { zh: "山东新质生产力专项调研", en: "Shandong fieldwork on new productive forces" },
         text: {
-          zh: "北京大学新质生产力探知山东专项调研团领队。",
-          en: "Led Peking University’s Shandong fieldwork team on new productive forces.",
+          zh: "北京大学新质生产力探知山东专项调研团领队",
+          en: "Led Peking University’s Shandong fieldwork team on new productive forces",
         },
         href: "",
       },
@@ -445,8 +445,8 @@ export const honors = {
         en: "Capital Challenge Cup, Qingli Grassroots social-governance contest",
       },
       note: {
-        zh: "首都大学生课外学术科技作品竞赛。专项赛特等奖，并获擂主。",
-        en: "Capital-level Challenge Cup, Qingchuang Beijing 2025. Special prize and named lead team.",
+        zh: "首都大学生课外学术科技作品竞赛，专项赛特等奖，并获擂主",
+        en: "Capital-level Challenge Cup, Qingchuang Beijing 2025, special prize and named lead team",
       },
     },
     {
@@ -458,8 +458,8 @@ export const honors = {
         en: "34th PKU Challenge Cup, interdisciplinary contest",
       },
       note: {
-        zh: "跨学科学生课外学术科技作品竞赛，校级一等奖。",
-        en: "Interdisciplinary student research contest, university first prize.",
+        zh: "跨学科学生课外学术科技作品竞赛，校级一等奖",
+        en: "Interdisciplinary student research contest, university first prize",
       },
     },
     {
@@ -471,8 +471,8 @@ export const honors = {
         en: "Capital Challenge Cup, main contest",
       },
       note: {
-        zh: "首都大学生课外学术科技作品竞赛主体赛。",
-        en: "Main contest of the 2025 Capital Challenge Cup.",
+        zh: "首都大学生课外学术科技作品竞赛主体赛",
+        en: "Main contest of the 2025 Capital Challenge Cup",
       },
     },
     {
@@ -484,8 +484,8 @@ export const honors = {
         en: "34th PKU Challenge Cup, May Fourth youth science award",
       },
       note: {
-        zh: "校级竞赛三等奖。",
-        en: "University-level third prize.",
+        zh: "校级竞赛三等奖",
+        en: "University-level third prize",
       },
     },
     {
@@ -497,8 +497,8 @@ export const honors = {
         en: "Ping An Lizhi Plan national field-report prize",
       },
       note: {
-        zh: "全国成果汇报，优秀报告奖。",
-        en: "National report meeting; excellence prize.",
+        zh: "全国成果汇报，优秀报告奖",
+        en: "National report meeting, excellence prize",
       },
     },
     {
@@ -510,8 +510,8 @@ export const honors = {
         en: "Junshan New Town Cup, paper track",
       },
       note: {
-        zh: "首届国际大学生绿色智慧城市设计大赛。",
-        en: "First international student contest on green smart cities.",
+        zh: "首届国际大学生绿色智慧城市设计大赛",
+        en: "First international student contest on green smart cities",
       },
     },
     {
@@ -523,8 +523,8 @@ export const honors = {
         en: "30th PKU Challenge Cup series",
       },
       note: {
-        zh: "校级系列赛事。",
-        en: "University Challenge Cup series.",
+        zh: "校级系列赛事",
+        en: "University Challenge Cup series",
       },
     },
     {
@@ -536,8 +536,8 @@ export const honors = {
         en: "Outstanding paper, Fifth China Health Economy Forum",
       },
       note: {
-        zh: "论坛优秀论文奖。",
-        en: "Outstanding-paper prize of the forum.",
+        zh: "论坛优秀论文奖",
+        en: "Outstanding-paper prize of the forum",
       },
     },
     {
@@ -549,8 +549,8 @@ export const honors = {
         en: "China summit on volunteer services for older people",
       },
       note: {
-        zh: "高峰论坛优秀作品奖。",
-        en: "Outstanding-work prize of the summit.",
+        zh: "高峰论坛优秀作品奖",
+        en: "Outstanding-work prize of the summit",
       },
     },
     {
@@ -562,8 +562,8 @@ export const honors = {
         en: "New Year forum and time-bank seminar",
       },
       note: {
-        zh: "中国老年学和老年医学学会。",
-        en: "China Association of Gerontology and Geriatrics.",
+        zh: "中国老年学和老年医学学会",
+        en: "China Association of Gerontology and Geriatrics",
       },
     },
     {
@@ -575,8 +575,8 @@ export const honors = {
         en: "Greater Bay Area graduate forum on hotels and tourism",
       },
       note: {
-        zh: "研究生研究论坛论文奖。",
-        en: "Paper prize of the graduate research forum.",
+        zh: "研究生研究论坛论文奖",
+        en: "Paper prize of the graduate research forum",
       },
     },
   ],
@@ -590,8 +590,8 @@ export const honors = {
         en: "Eighth PKU innovative teaching paper award",
       },
       note: {
-        zh: "《AI for Community 2.0》。陈功、许文虎、张宇庭、蒋清华。",
-        en: "AI for Community 2.0. Chen, Xu, Zhang, and Jiang.",
+        zh: "《AI for Community 2.0》，陈功、许文虎、张宇庭、蒋清华",
+        en: "AI for Community 2.0, Chen, Xu, Zhang, and Jiang",
       },
       href: "/teaching",
     },
@@ -604,8 +604,8 @@ export const honors = {
         en: "Seventh PKU innovative teaching paper award",
       },
       note: {
-        zh: "《AI for Community》。陈功、许文虎、陈昱天、李玥。",
-        en: "AI for Community. Chen, Xu, Chen, and Li.",
+        zh: "《AI for Community》，陈功、许文虎、陈昱天、李玥",
+        en: "AI for Community, Chen, Xu, Chen, and Li",
       },
       href: "/teaching",
     },
@@ -618,8 +618,8 @@ export const honors = {
         en: "Seventh PKU innovative teaching paper award",
       },
       note: {
-        zh: "《基于人本视角的社工实践教学方案》。刘尚君、陈功、许文虎、缪姝涵。",
-        en: "A human-centered scheme for social work practice teaching. Liu, Chen, Xu, and Miao.",
+        zh: "《基于人本视角的社工实践教学方案》，刘尚君、陈功、许文虎、缪姝涵",
+        en: "A human-centered scheme for social work practice teaching, Liu, Chen, Xu, and Miao",
       },
       href: "/teaching",
     },
@@ -634,8 +634,8 @@ export const honors = {
         en: "PKU winter social practice",
       },
       note: {
-        zh: "校级社会实践银奖。",
-        en: "University silver award.",
+        zh: "校级社会实践银奖",
+        en: "University silver award",
       },
     },
     {
@@ -647,8 +647,8 @@ export const honors = {
         en: "PKU summer social practice",
       },
       note: {
-        zh: "校级社会实践银奖。",
-        en: "University silver award.",
+        zh: "校级社会实践银奖",
+        en: "University silver award",
       },
     },
   ],
@@ -658,28 +658,28 @@ export const honors = {
       kind: { zh: "奖学金", en: "Scholarship" },
       grade: { zh: "学业", en: "Academic" },
       title: { zh: "北京大学校长奖学金", en: "Peking University President’s Scholarship" },
-      note: { zh: "学业类。", en: "Academic track." },
+      note: { zh: "学业类", en: "Academic track" },
     },
     {
       year: "2025",
       kind: { zh: "奖学金", en: "Scholarship" },
       grade: { zh: "国家级", en: "National" },
       title: { zh: "国家奖学金", en: "National Scholarship" },
-      note: { zh: "在北京大学获得。", en: "Received at Peking University." },
+      note: { zh: "在北京大学获得", en: "Received at Peking University" },
     },
     {
       year: "2022",
       kind: { zh: "奖学金", en: "Scholarship" },
       grade: { zh: "校设最高", en: "Highest university honor" },
       title: { zh: "北京大学五四奖学金", en: "Peking University May Fourth Scholarship" },
-      note: { zh: "校设年度最高荣誉奖学金。", en: "The university’s highest annual honorary scholarship." },
+      note: { zh: "校设年度最高荣誉奖学金", en: "The university’s highest annual honorary scholarship" },
     },
     {
       year: "2025",
       kind: { zh: "荣誉称号", en: "Honorific" },
       grade: { zh: "标兵", en: "Pacesetter" },
       title: { zh: "北京大学三好学生标兵", en: "PKU Three-Good Student Pacesetter" },
-      note: { zh: "校级三好学生标兵。", en: "University-level pacesetter award." },
+      note: { zh: "校级三好学生标兵", en: "University-level pacesetter award" },
     },
   ],
 };
@@ -719,24 +719,24 @@ export const service = [
     role: { zh: "学会", en: "Society" },
     title: { zh: "志愿与公益分会办公室主任", en: "Office director, Volunteerism and Public Welfare Branch" },
     text: {
-      zh: "中国老年学和老年医学学会，2024年9月起。此前一年任办公室副主任。",
-      en: "China Association of Gerontology and Geriatrics, since September 2024. Deputy office director for the year before that.",
+      zh: "中国老年学和老年医学学会，2024年9月起，此前一年任办公室副主任",
+      en: "China Association of Gerontology and Geriatrics, since September 2024, deputy office director for the year before that",
     },
   },
   {
     role: { zh: "编委", en: "Editorial board" },
     title: { zh: "中国时间银行发展研究报告", en: "China Time Bank Development Report" },
     text: {
-      zh: "华东理工大学出版社，2022。",
-      en: "East China University of Science and Technology Press, 2022.",
+      zh: "华东理工大学出版社，2022",
+      en: "East China University of Science and Technology Press, 2022",
     },
   },
   {
     role: { zh: "审稿", en: "Reviewing" },
     title: { zh: "SSCI 期刊匿名审稿", en: "Anonymous review for SSCI journals" },
     text: {
-      zh: "为相关领域 SSCI 期刊担任匿名审稿。",
-      en: "Anonymous reviewer for SSCI journals in related fields.",
+      zh: "为相关领域 SSCI 期刊担任匿名审稿",
+      en: "Anonymous reviewer for SSCI journals in related fields",
     },
   },
 ];
@@ -812,7 +812,7 @@ export const research = {
     },
   ],
   grantsTitle: { zh: "主持课题", en: "Projects led" },
-  grantsNote: { zh: "第一负责人主持的学会课题。", en: "Society projects led as principal investigator." },
+  grantsNote: { zh: "第一负责人主持的学会课题", en: "Society projects led as principal investigator" },
   methodsLabel: { zh: "数据与方法", en: "Data and methods" },
   papersTitle: { zh: "发表成果", en: "Publications" },
   papersNote: { zh: "按索引类型排列。中文按 GB/T 7714，英文按 APA。", en: "Grouped by index. Chinese citations follow GB/T 7714; English citations follow APA." },
@@ -1492,8 +1492,8 @@ export const courses = [
     },
     authors: { zh: "陈功、许文虎、张宇庭、蒋清华", en: "Gong Chen, Wenhu Xu, Yuting Zhang, Qinghua Jiang" },
     text: {
-      zh: "北京大学第八届创新教学论文评选，一等奖。",
-      en: "Eighth Peking University Innovative Teaching Paper Award, first prize.",
+      zh: "北京大学第八届创新教学论文评选，一等奖",
+      en: "Eighth Peking University Innovative Teaching Paper Award, first prize",
     },
   },
   {
@@ -1506,8 +1506,8 @@ export const courses = [
     },
     authors: { zh: "陈功、许文虎、陈昱天、李玥", en: "Gong Chen, Wenhu Xu, Yutian Chen, Yue Li" },
     text: {
-      zh: "北京大学第七届创新教学论文评选，一等奖。",
-      en: "Seventh Peking University Innovative Teaching Paper Award, first prize.",
+      zh: "北京大学第七届创新教学论文评选，一等奖",
+      en: "Seventh Peking University Innovative Teaching Paper Award, first prize",
     },
   },
   {
@@ -1520,8 +1520,8 @@ export const courses = [
     },
     authors: { zh: "刘尚君、陈功、许文虎、缪姝涵", en: "Shangjun Liu, Gong Chen, Wenhu Xu, Shuhan Miao" },
     text: {
-      zh: "北京大学第七届创新教学论文评选，二等奖。",
-      en: "Seventh Peking University Innovative Teaching Paper Award, second prize.",
+      zh: "北京大学第七届创新教学论文评选，二等奖",
+      en: "Seventh Peking University Innovative Teaching Paper Award, second prize",
     },
   },
 ];
