@@ -3,13 +3,16 @@ import { grants, honors, newsColumns, papers, path, profile, research, service, 
 import { useI18n } from "../language.jsx";
 import TrackPapers from "../components/TrackPapers.jsx";
 
-function Record({ time, title, text, href }) {
+function Record({ time, title, text, lines, href }) {
+  const body = lines?.length ? lines : text ? [text] : [];
   const inner = (
     <>
       <time>{time}</time>
       <div>
         <h3>{title}</h3>
-        {text ? <p>{text}</p> : null}
+        {body.map((line) => (
+          <p key={line}>{line}</p>
+        ))}
       </div>
     </>
   );
@@ -64,13 +67,37 @@ function YearBars({ series, label }) {
   );
 }
 
-function honorLine(item, lang, t) {
+function honorLines(item, t) {
   const grade = t(item.grade);
   const note = t(item.note);
   const parts = grade.split(/[·、]/).map((part) => part.trim()).filter(Boolean);
   const covered = parts.length > 0 && parts.every((part) => note.includes(part));
-  return covered ? note : lang === "zh" ? `${grade}。${note}` : `${grade}. ${note}`;
+  return covered ? [note] : [grade, note].filter(Boolean);
 }
+
+const honorTiers = [
+  {
+    id: "intl",
+    zh: "国际级",
+    en: "International",
+    titles: ["「军山新城杯」绿色智慧城市设计大赛论文赛道"],
+  },
+  {
+    id: "national",
+    zh: "国家级",
+    en: "National",
+    titles: ["国家奖学金", "中国平安励志计划全国成果汇报优秀调研报告"],
+  },
+  {
+    id: "provincial",
+    zh: "省部级",
+    en: "Provincial or ministerial",
+    titles: [
+      "「青创北京」「挑战杯」青砺基层社会治理专项赛",
+      "「青创北京」「挑战杯」主体赛",
+    ],
+  },
+];
 
 export default function Home() {
   const { lang, t } = useI18n();
@@ -81,12 +108,29 @@ export default function Home() {
   const paperYears = countsByYear(papers, (paper) => paper.year);
   const grantYears = countsByYear(grants, (item) => item.period.zh);
   const closedGrants = grants.filter((item) => item.closed).length;
-  const paperTypes = ["期刊论文", "会议论文", "报刊"]
-    .map((zh) => ({
-      label: lang === "zh" ? zh : papers.find((paper) => paper.type.zh === zh)?.type.en,
-      count: papers.filter((paper) => paper.type.zh === zh).length,
-    }))
-    .filter((item) => item.count);
+  const paperGroups = [
+    { zh: "期刊论文", en: "Journal articles", type: "期刊论文" },
+    { zh: "会议论文", en: "Conference papers", type: "会议论文" },
+    { zh: "国家级报刊", en: "National newspapers", type: "报刊" },
+  ].map((group) => ({
+    ...group,
+    items: listedPapers.filter((paper) => paper.type.zh === group.type),
+  }));
+  const honorGroups = honorTiers.map((tier) => ({
+    ...tier,
+    items: Object.values(honors)
+      .flat()
+      .filter((item) => tier.titles.includes(item.title.zh)),
+  }));
+  const placed = new Set(honorTiers.flatMap((tier) => tier.titles));
+  honorGroups.push({
+    id: "other",
+    zh: "省部级以下",
+    en: "Below provincial",
+    items: Object.values(honors)
+      .flat()
+      .filter((item) => !placed.has(item.title.zh)),
+  });
   const secondaryName = lang === "zh" ? profile.nameLatin : profile.name.zh;
 
   const toc = [
@@ -223,56 +267,56 @@ export default function Home() {
         <div className="section-meter">
           <YearBars series={paperYears} label={lang === "zh" ? "逐年成果" : "Output by year"} />
           <dl className="meter-counts">
-            {paperTypes.map((item) => (
-              <div key={item.label}>
-                <dt>{item.count}</dt>
-                <dd>{item.label}</dd>
+            {paperGroups.map((group) => (
+              <div key={group.zh}>
+                <dt>{group.items.length}</dt>
+                <dd>{lang === "zh" ? group.zh : group.en}</dd>
               </div>
             ))}
           </dl>
         </div>
-        <div className="output-list">
-          {listedPapers.map((paper) => {
-            const href = paper.href || `/research#paper-${paper.id}`;
-            const title = t(paper.title);
-            const meta =
-              lang === "zh"
-                ? `${t(paper.authors)}，${paper.year}。${t(paper.venue)}。${t(paper.role)}`
-                : `${t(paper.authors)}, ${paper.year}. ${t(paper.venue)}. ${t(paper.role)}`;
-            const heading = href.startsWith("/") ? (
-              <Link to={href}>{title}</Link>
-            ) : (
-              <a href={href} target="_blank" rel="noreferrer">
-                {title}
-              </a>
-            );
-            return (
-              <article className="output" key={paper.id}>
-                <h3>{heading}</h3>
-                <p>{meta}</p>
-              </article>
-            );
-          })}
-        </div>
+        {paperGroups.map((group) => (
+          <div key={group.zh}>
+            <h3 className="honor-label">{lang === "zh" ? group.zh : group.en}</h3>
+            <div className="output-list">
+              {group.items.map((paper) => {
+                const href = paper.href || `/research#paper-${paper.id}`;
+                const title = t(paper.title);
+                const heading = href.startsWith("/") ? (
+                  <Link to={href}>{title}</Link>
+                ) : (
+                  <a href={href} target="_blank" rel="noreferrer">
+                    {title}
+                  </a>
+                );
+                return (
+                  <article className="output" key={paper.id}>
+                    <h3>{heading}</h3>
+                    <p>{t(paper.authors)}</p>
+                    <p>
+                      {paper.year} {t(paper.venue)}
+                    </p>
+                    <p>{t(paper.role)}</p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </section>
 
       <section className="block" id="awards" aria-labelledby="awards-title">
         <h2 id="awards-title">{t(ui.awardsTitle)}</h2>
-        {[
-          [ui.researchHonors, honors.research],
-          [ui.teachingHonors, honors.teaching],
-          [ui.practiceHonors, honors.practice],
-          [ui.personalHonors, honors.personal],
-        ].map(([label, items]) => (
-          <div key={label.en}>
-            <h3 className="honor-label">{t(label)}</h3>
+        {honorGroups.map((group) => (
+          <div key={group.id}>
+            <h3 className="honor-label">{lang === "zh" ? group.zh : group.en}</h3>
             <div className="news-list">
-              {items.map((item) => (
+              {group.items.map((item) => (
                 <Record
                   key={`${item.year}-${item.grade.zh}-${item.title.zh}`}
                   time={item.year}
                   title={t(item.title)}
-                  text={honorLine(item, lang, t)}
+                  lines={honorLines(item, t)}
                   href={item.href}
                 />
               ))}

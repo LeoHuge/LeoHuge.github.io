@@ -330,6 +330,9 @@ img { max-width: 100%; display: block; }
 
 .output p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
 
+.output p + p,
+.news-card p + p { margin-top: 2px; }
+
 .output a:hover { color: var(--accent); }
 
 .dossier-toc {
