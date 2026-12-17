@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { grants, honors, newsColumns, papers, path, profile, research, service, ui } from "../data/site.js";
+import { ctimes, grants, honors, newsColumns, papers, path, profile, research, service, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
 import TrackPapers from "../components/TrackPapers.jsx";
 
@@ -231,6 +231,7 @@ export default function Home() {
     [ui.papersTitle, "papers", papers.length],
     [ui.awardsTitle, "awards", awardCount],
     [ui.serviceShort, "service", service.length],
+    [ctimes.title, "ctimes", ctimes.items.length],
     [fieldwork.title, "fieldwork", fieldwork.items.length],
     [organizing.title, "organizing", organizing.items.length],
   ];
@@ -450,6 +451,22 @@ export default function Home() {
               <h3>{t(item.title)}</h3>
               <p>{t(item.text)}</p>
             </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="block" id="ctimes" aria-labelledby="ctimes-title">
+        <h2 id="ctimes-title">{t(ctimes.title)}</h2>
+        <p className="block-note">{t(ctimes.note)}</p>
+        <div className="news-list">
+          {ctimes.items.map((item) => (
+            <Record
+              key={`${item.date}-${item.title.zh}`}
+              time={item.date}
+              title={t(item.title)}
+              text={t(item.text)}
+              href={item.href}
+            />
           ))}
         </div>
       </section>

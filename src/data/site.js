@@ -119,6 +119,52 @@ export const ui = {
   },
 };
 
+export const ctimes = {
+  title: { zh: "CTIMES", en: "CTIMES" },
+  note: {
+    zh: "长沙两次、武汉两次，是为了服务 CTIMES（中国时间互助生态综合调查）数据库的搭建。",
+    en: "Two rounds in Changsha and two in Wuhan, for building the CTIMES database (China Time-based Integrated Mutual-aid Ecosystem Surveys).",
+  },
+  items: [
+    {
+      date: "2026.07",
+      title: { zh: "武汉时间银行（第四次）", en: "Wuhan time bank, fourth round" },
+      text: {
+        zh: "7月13日至16日再去武汉，补服务接受者这一侧。百步亭、塔子湖街道、金桥社区社会工作服务站、劳动街道惠中社区。",
+        en: "Returned to Wuhan from 13 to 16 July to add people who receive services. Baibuting, Tazihu subdistrict, the Jinqiao community social-work station, and Huizhong community on Laodong subdistrict.",
+      },
+      href: "/blog/wuhan-round-4",
+    },
+    {
+      date: "2026.06",
+      title: { zh: "长沙时间银行（第三次）", en: "Changsha time bank, third round" },
+      text: {
+        zh: "6月15日至7月13日再去长沙，把样本做大。华月湖、云溪湾、仰天湖、碧沙湖、滨汇，以及新绿、坤元两家社工机构。",
+        en: "Returned to Changsha from 15 June to 13 July and enlarged the sample. Huayuehu, Yunxiwan, Yangtianhu, Bishahu, Binhui, and the Xinlü and Kunyuan social-work agencies.",
+      },
+      href: "/blog/changsha-round-3",
+    },
+    {
+      date: "2026.01",
+      title: { zh: "武汉时间银行（第二次）", en: "Wuhan time bank, second round" },
+      text: {
+        zh: "1月12日至19日，人口所与武汉理工大学在春和、百步亭做访谈和问卷。我负责行前培训，讲问卷、访谈和录音编码，并把长沙第一次碰到的情况带进去。",
+        en: "From 12 to 19 January, with Wuhan University of Technology, at Chunhe and Baibuting. I ran the briefing on questionnaires, interviews, and recording codes, and brought in what the first Changsha round had shown.",
+      },
+      href: "/blog/wuhan-round-2",
+    },
+    {
+      date: "2026.01",
+      title: { zh: "长沙时间银行（第一次）", en: "Changsha time bank, first round" },
+      text: {
+        zh: "1月12日至19日。兑换一年里没几次，人还在继续做志愿。",
+        en: "12 to 19 January. Redemption is rare, and people still keep volunteering.",
+      },
+      href: "/blog/changsha-round-1",
+    },
+  ],
+};
+
 export const newsColumns = [
   {
     title: { zh: "论文成果", en: "Papers" },
@@ -205,42 +251,6 @@ export const newsColumns = [
   {
     title: { zh: "调研实践", en: "Fieldwork" },
     items: [
-      {
-        date: "2026.07",
-        title: { zh: "武汉时间银行（第四次）", en: "Wuhan time bank, fourth round" },
-        text: {
-          zh: "7月13日至16日再去武汉，补服务接受者这一侧。百步亭、塔子湖街道、金桥社区社会工作服务站、劳动街道惠中社区。",
-          en: "Returned to Wuhan from 13 to 16 July to add people who receive services. Baibuting, Tazihu subdistrict, the Jinqiao community social-work station, and Huizhong community on Laodong subdistrict.",
-        },
-        href: "/blog/wuhan-round-4",
-      },
-      {
-        date: "2026.06",
-        title: { zh: "长沙时间银行（第三次）", en: "Changsha time bank, third round" },
-        text: {
-          zh: "6月15日至7月13日再去长沙，把样本做大。华月湖、云溪湾、仰天湖、碧沙湖、滨汇，以及新绿、坤元两家社工机构。",
-          en: "Returned to Changsha from 15 June to 13 July and enlarged the sample. Huayuehu, Yunxiwan, Yangtianhu, Bishahu, Binhui, and the Xinlü and Kunyuan social-work agencies.",
-        },
-        href: "/blog/changsha-round-3",
-      },
-      {
-        date: "2026.01",
-        title: { zh: "武汉时间银行（第二次）", en: "Wuhan time bank, second round" },
-        text: {
-          zh: "1月12日至19日，人口所与武汉理工大学在春和、百步亭做访谈和问卷。我负责行前培训，讲问卷、访谈和录音编码，并把长沙第一次碰到的情况带进去。",
-          en: "From 12 to 19 January, with Wuhan University of Technology, at Chunhe and Baibuting. I ran the briefing on questionnaires, interviews, and recording codes, and brought in what the first Changsha round had shown.",
-        },
-        href: "/blog/wuhan-round-2",
-      },
-      {
-        date: "2026.01",
-        title: { zh: "长沙时间银行（第一次）", en: "Changsha time bank, first round" },
-        text: {
-          zh: "1月12日至19日。兑换一年里没几次，人还在继续做志愿。",
-          en: "12 to 19 January. Redemption is rare, and people still keep volunteering.",
-        },
-        href: "/blog/changsha-round-1",
-      },
       {
         date: "2025.01",
         title: { zh: "广州心智障碍者就业调研", en: "Employment fieldwork in Guangzhou" },
@@ -1403,8 +1413,8 @@ export const toolsPage = {
   kicker: { zh: "工具", en: "Tools" },
   title: { zh: "调研工具", en: "Fieldwork tools" },
   aside: {
-    zh: "长沙、武汉四次时间银行调研里实际用过的问卷和访谈办法。",
-    en: "The questionnaires and interview procedures used in four time-bank rounds in Changsha and Wuhan.",
+    zh: "长沙、武汉四次时间银行调研里实际用过的问卷和访谈办法，用来服务 CTIMES 数据库的搭建。",
+    en: "The questionnaires and interview procedures from four time-bank rounds in Changsha and Wuhan, used to build the CTIMES database.",
   },
 };
 
@@ -1539,8 +1549,8 @@ export const blogPage = {
   kicker: { zh: "博客", en: "Blog" },
   title: { zh: "调研备忘", en: "Field notes" },
   aside: {
-    zh: "长沙两次、武汉两次，按时间写下四次时间银行调研里看到的情况。",
-    en: "Four time-bank rounds, twice in Changsha and twice in Wuhan, written up in order.",
+    zh: "长沙两次、武汉两次，为 CTIMES（中国时间互助生态综合调查）数据库的搭建所做的调研。",
+    en: "Two rounds in Changsha and two in Wuhan, written up from fieldwork for the CTIMES database.",
   },
 };
 
