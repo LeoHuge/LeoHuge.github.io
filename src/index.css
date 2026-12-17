@@ -584,8 +584,21 @@ img { max-width: 100%; display: block; }
   list-style: none;
 }
 
+.theme-papers li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+}
+
 .theme-papers li + li {
   margin-top: 6px;
+}
+
+.paper-form {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .theme-papers a,
@@ -1003,7 +1016,7 @@ img { max-width: 100%; display: block; }
 
 .track-papers li {
   display: grid;
-  grid-template-columns: 3.4em minmax(0, 1fr);
+  grid-template-columns: 3.4em auto minmax(0, 1fr);
   column-gap: 16px;
   align-items: baseline;
   padding: 11px 0;

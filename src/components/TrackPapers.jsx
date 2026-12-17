@@ -21,6 +21,7 @@ export default function TrackPapers({ paperIds, lang, className = "track-papers"
         return (
           <li key={paper.id}>
             {showYear ? <time dateTime={String(paper.year)}>{paper.year}</time> : null}
+            <span className="paper-form">{paper.type[lang]}</span>
             {link}
           </li>
         );
