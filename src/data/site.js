@@ -301,6 +301,15 @@ export const newsColumns = [
     title: { zh: "会务组织", en: "Organizing" },
     items: [
       {
+        date: "2026.12",
+        title: { zh: "2026老龄志愿与公益服务大会", en: "2026 Congress on Volunteer and Public-Welfare Services for Older Adults" },
+        text: {
+          zh: "12月2日至3日在北京大学召开。大会网页由我负责搭建、维护和运营。",
+          en: "Held at Peking University on 2–3 December. I built the congress site and look after its maintenance and day-to-day running.",
+        },
+        href: "https://pkuiprai4c.pku.edu.cn/congress",
+      },
+      {
         date: "2026.06",
         title: { zh: "第九届京港澳台人口老龄化夏令营", en: "Ninth Beijing–Hong Kong–Macao–Taiwan aging camp" },
         text: {
