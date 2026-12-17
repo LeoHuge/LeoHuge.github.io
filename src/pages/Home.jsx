@@ -236,7 +236,9 @@ export default function Home() {
   ];
 
   return (
-    <div className="shell dossier">
+    <div className="dossier">
+      <div className="dossier-head">
+        <div className="shell">
       <header className="dossier-id">
         <img src={profile.portrait} alt={t(profile.name)} />
         <div>
@@ -257,23 +259,34 @@ export default function Home() {
       </header>
 
       <div className="dossier-contact">
-        <p>{lang === "zh" ? "邮箱" : "Email"}</p>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div>
+          <p>{lang === "zh" ? "邮箱" : "Email"}</p>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
         {profile.github ? (
-          <a href={profile.github} target="_blank" rel="noreferrer">
-            GitHub
-          </a>
+          <div>
+            <p>GitHub</p>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              {profile.github.replace(/^https?:\/\/(www\.)?github\.com\//, "")}
+            </a>
+          </div>
         ) : null}
+      </div>
+        </div>
       </div>
 
       <nav className="dossier-toc" aria-label={lang === "zh" ? "本页目录" : "On this page"}>
+        <div className="shell">
         {toc.map(([label, id, count]) => (
           <a key={id} href={`#${id}`}>
             {t(label)}
             {count ? <span> ({count})</span> : null}
           </a>
         ))}
+        </div>
       </nav>
+
+      <div className="shell dossier-body">
 
       <section className="profile-split">
         <div id="bio">
@@ -475,6 +488,7 @@ export default function Home() {
         <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="96" height="96" />
         <figcaption>{t(ui.qrNote)}</figcaption>
       </figure>
+      </div>
     </div>
   );
 }
