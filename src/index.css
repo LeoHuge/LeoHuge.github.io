@@ -388,6 +388,70 @@ img { max-width: 100%; display: block; }
   background: #fff;
 }
 
+.ctimes-libs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctimes-libs li {
+  padding: 16px 16px 14px;
+  background: var(--paper-2);
+}
+
+.ctimes-libs strong {
+  display: block;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ctimes-libs h3 {
+  margin: 6px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.ctimes-libs p,
+.ctimes-index {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ctimes-chapters {
+  margin: 4px 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.ctimes-chapters li {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr);
+  gap: 8px 18px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ctimes-chapters h3 {
+  margin: 0;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ctimes-chapters p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .profile-split {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1424,7 +1488,9 @@ img { max-width: 100%; display: block; }
     padding-top: 28px;
     border-top: 1px solid #d9d9d9;
   }
-  .dossier .theme-board { grid-template-columns: 1fr; }
+  .dossier .theme-board,
+  .ctimes-libs { grid-template-columns: 1fr; }
+  .ctimes-chapters li { grid-template-columns: 1fr; gap: 4px; }
   .dossier-sheet { padding: 36px 0 40px; }
   .dossier-sheet.is-practice .block { padding: 18px 16px 6px; }
   .dossier-id h1 { font-size: 26px; }

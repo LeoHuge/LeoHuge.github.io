@@ -464,6 +464,25 @@ export default function Home() {
       <section className="block" id="ctimes" aria-labelledby="ctimes-title">
         <h2 id="ctimes-title">{t(ctimes.title)}</h2>
         <p className="block-note">{t(ctimes.note)}</p>
+        <ul className="ctimes-libs">
+          {ctimes.libraries.map((item) => (
+            <li key={item.code}>
+              <strong>{item.code} · {t(item.mark)}</strong>
+              <h3>{t(item.name)}</h3>
+              <p>{t(item.text)}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="ctimes-index">{t(ctimes.index)}</p>
+        <h3 className="honor-label">{t(ctimes.chaptersTitle)}</h3>
+        <ul className="ctimes-chapters">
+          {ctimes.chapters.map((item) => (
+            <li key={item.title.zh}>
+              <h3>{t(item.title)}</h3>
+              <p>{t(item.text)}</p>
+            </li>
+          ))}
+        </ul>
         <div className="news-list">
           {ctimes.items.map((item) => (
             <Record

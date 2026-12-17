@@ -122,9 +122,87 @@ export const ui = {
 export const ctimes = {
   title: { zh: "CTIMES", en: "CTIMES" },
   note: {
-    zh: "长沙两次、武汉两次，是为了服务 CTIMES（中国时间互助生态综合调查）数据库的搭建。",
-    en: "Two rounds in Changsha and two in Wuhan, for building the CTIMES database (China Time-based Integrated Mutual-aid Ecosystem Surveys).",
+    zh: "中国时间互助生态综合调查，把时间银行、积分互助等实践统称为时间互助。2019年起陆续建设，含三个纵向数据库和一个主索引。长沙两次、武汉两次，是2026年主库的基线。",
+    en: "China Time-based Integrated Mutual-aid Ecosystem Surveys. The name covers time banks, credit-based mutual aid, and related practice. Three longitudinal databases and one index, built up since 2019. The two Changsha rounds and two Wuhan rounds are the 2026 baseline of the main database.",
   },
+  index: {
+    zh: "主索引为406个机构、站点和社区统一编号。同一单位出现在几个库里，只编一个号。",
+    en: "The index gives one lasting number to each of 406 organizations, sites, and communities. A unit that appears in more than one database keeps a single number.",
+  },
+  libraries: [
+    {
+      code: "TB-NATS",
+      mark: { zh: "摸面", en: "Coverage" },
+      name: { zh: "时间互助全国追踪调查数据库", en: "Time-Based Mutual Aid National Tracking Survey" },
+      text: {
+        zh: "清点全国机构及其存续。2019—2021年四轮调查，名单收录372家机构。",
+        en: "Lists organizations nationwide and whether they continue. Four national rounds in 2019–2021, with 372 organizations on the roster.",
+      },
+    },
+    {
+      code: "TBSG-MAS",
+      mark: { zh: "核实", en: "Verification" },
+      name: { zh: "时间互助与社会治理多主体调查数据生态库", en: "Time-Based Mutual Aid and Social Governance Multi-Actor Survey" },
+      text: {
+        zh: "回到站点，用多方回答和现场材料核对是否还在运转。2026年武汉、长沙基线有19个站点档案。",
+        en: "Returns to the site and checks, from several accounts and the records on hand, whether it is still running. The 2026 Wuhan and Changsha baseline holds 19 site files.",
+      },
+    },
+    {
+      code: "TB-CRS",
+      mark: { zh: "辨型", en: "Comparison" },
+      name: { zh: "时间互助典型调研数据库", en: "Time-Based Mutual Aid Case Research Survey" },
+      text: {
+        zh: "按政府、社会组织、企业主导比较模式。第一波是南京六区19个社区的政府主导型。",
+        en: "Compares models led by government, social organizations, or firms. The first wave is the government-led time bank in 19 communities across six Nanjing districts.",
+      },
+    },
+  ],
+  chaptersTitle: { zh: "体系说明", en: "How the database is organized" },
+  chapters: [
+    {
+      title: { zh: "体系定位", en: "What it follows" },
+      text: {
+        zh: "追踪组织和实践本身。人员更换不记成样本流失。同一站点分别问运营者、提供者和接受者。",
+        en: "It follows organizations and the practice itself. A change of people is not written down as sample loss. Operators, providers, and recipients are asked separately at the same site.",
+      },
+    },
+    {
+      title: { zh: "三库分工", en: "Three jobs" },
+      text: {
+        zh: "全国库摸名单和历史状态，主库用多方材料核实现场，典型库比较不同模式。三类结论不能互相代替。",
+        en: "The national file keeps the roster and its history, the main file checks the site from several sources, and the case file compares models. The three kinds of conclusion do not stand in for one another.",
+      },
+    },
+    {
+      title: { zh: "运行核定", en: "Whether a site is running" },
+      text: {
+        zh: "站点是否还在运转，要两个独立来源对上。负责人自己说的不能单独定案。状态归成运转、休眠、暂停、停止和未知。",
+        en: "A site counts as running only when two independent sources agree. The organizer’s own account cannot settle it alone. Status is recorded as running, dormant, paused, stopped, or unknown.",
+      },
+    },
+    {
+      title: { zh: "主索引", en: "The index" },
+      text: {
+        zh: "机构编号长期不变。个人数据留在各库原件里，索引只记答卷对应哪一家。",
+        en: "Organization numbers stay fixed. Personal records remain in the original files. The index only notes which organization a questionnaire belongs to.",
+      },
+    },
+    {
+      title: { zh: "外业整合", en: "One fieldwork trip" },
+      text: {
+        zh: "每次武汉、长沙的外业同时给三个库取材，不另组三套队伍。",
+        en: "Each Wuhan or Changsha trip collects for all three databases. There is not a separate team for each.",
+      },
+    },
+    {
+      title: { zh: "使用与伦理", en: "Use and ethics" },
+      text: {
+        zh: "对外只提供去标识文件。原始问卷、录音和联系方式不对外。访谈用访问代码，不写姓名和站点名称。",
+        en: "Outside users receive de-identified files. Original questionnaires, recordings, and contact details stay internal. Interviews are cited by a visit code, without names or site names.",
+      },
+    },
+  ],
   items: [
     {
       date: "2026.07",
