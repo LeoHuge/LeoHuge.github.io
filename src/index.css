@@ -72,10 +72,11 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   gap: 28px;
-  width: min(1120px, calc(100% - 128px));
+  width: auto;
   min-height: 56px;
-  margin-left: 64px;
-  margin-right: auto;
+  margin: 0;
+  padding-left: 48px;
+  padding-right: 48px;
 }
 
 .mast-name {
@@ -147,9 +148,10 @@ main.arrive {
 }
 
 .shell {
-  width: min(1120px, calc(100% - 128px));
-  margin-left: 64px;
-  margin-right: auto;
+  width: auto;
+  margin: 0;
+  padding-left: 48px;
+  padding-right: 48px;
 }
 
 .dossier-head {
@@ -596,7 +598,6 @@ main.arrive {
 }
 
 .lede {
-  max-width: 38em;
   margin: 22px 0 0;
   color: var(--text);
   font-size: 17px;
@@ -726,8 +727,7 @@ main.arrive {
 .skill-list {
   display: grid;
   gap: 8px;
-  max-width: 42em;
-  margin: 22px 2px 0;
+  margin: 22px 0 0;
 }
 
 .skill-list > div {
@@ -761,7 +761,6 @@ main.arrive {
 .block { margin-top: 80px; }
 
 .block-note {
-  max-width: 40em;
   margin: 10px 0 0;
   color: var(--muted);
   font-size: 15px;
@@ -1052,10 +1051,9 @@ main.arrive {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  width: min(1120px, calc(100% - 128px));
-  margin-left: 64px;
-  margin-right: auto;
-  padding: 8px 0 32px;
+  width: auto;
+  margin: 0;
+  padding: 8px 48px 32px;
   color: var(--muted);
   font-size: 13px;
 }
@@ -1406,21 +1404,20 @@ main.arrive {
 
 @media (max-width: 1100px) {
   .mast-row,
-  .shell,
-  .colophon {
-    width: calc(100% - 64px);
-    margin-left: 32px;
+  .shell {
+    padding-left: 32px;
+    padding-right: 32px;
   }
+  .colophon { padding-left: 32px; padding-right: 32px; }
 }
 
 @media (max-width: 860px) {
   .mast-row,
-  .shell,
-  .colophon {
-    width: calc(100% - 32px);
-    margin-left: auto;
-    margin-right: auto;
+  .shell {
+    padding-left: 16px;
+    padding-right: 16px;
   }
+  .colophon { padding-left: 16px; padding-right: 16px; }
 
   .mast-nav {
     display: flex;

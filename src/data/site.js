@@ -28,8 +28,8 @@ export const profile = {
     en: ["Care needs", "Time, health, and cost"],
   },
   lede: {
-    zh: "研究老龄社会中的照料需求，沿时间银行与互助照料、老龄健康、医疗负担三条展开。学科上属于人口学，交叉卫生经济与社会政策。",
-    en: "My research addresses care needs in later life, along three lines: time banks and mutual-aid care, later-life health, and medical burden. It sits in demography, with health economics and social policy.",
+    zh: "研究时间银行与互助照料、老龄健康和医疗负担。人口学背景，题目会碰到卫生经济和社会政策。",
+    en: "Research on time banks and mutual-aid care, later-life health, and medical burden. Trained in demography; the questions also meet health economics and social policy.",
   },
   glance: {
     zh: ["时间银行与互助照料", "老龄健康", "医疗负担"],
