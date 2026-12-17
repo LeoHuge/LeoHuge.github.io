@@ -1,4 +1,4 @@
-import { useLayoutEffect, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { profile, ui } from "../data/site.js";
 import { useI18n } from "../language.jsx";
@@ -16,6 +16,8 @@ export default function Layout() {
   const { lang, setLang, t } = useI18n();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const pathRef = useRef(location.pathname);
+  const langRef = useRef(lang);
 
   useLayoutEffect(() => {
     setOpen(false);
@@ -28,14 +30,32 @@ export default function Layout() {
         : `${profile.name.en} ${profile.name.zh}`;
     document.title = `${name} | ${page[lang]}`;
 
+    const pathChanged = pathRef.current !== location.pathname;
+    const langChanged = langRef.current !== lang;
+    pathRef.current = location.pathname;
+    langRef.current = lang;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!pathChanged && langChanged) {
+      if (!reduce) {
+        const main = document.getElementById("content");
+        if (main) {
+          main.style.animation = "none";
+          void main.offsetWidth;
+          main.style.animation = "";
+        }
+      }
+      return;
+    }
+
     if (location.hash) {
       const node = document.querySelector(location.hash);
       if (node) {
-        node.scrollIntoView({ block: "start" });
+        node.scrollIntoView({ block: "start", behavior: pathChanged || reduce ? "auto" : "smooth" });
         return;
       }
     }
-    window.scrollTo(0, 0);
+    if (pathChanged) window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [location, lang]);
 
   const links = ui.nav.map((item) => (
