@@ -76,7 +76,7 @@ export const ui = {
   scholar: "Google Scholar",
   glanceLabel: { zh: "研究方向", en: "Research" },
   bioTitle: { zh: "简介", en: "Profile" },
-  papersTitle: { zh: "论文", en: "Papers" },
+  papersTitle: { zh: "发表成果", en: "Publications" },
   awardsTitle: { zh: "奖励", en: "Awards" },
   serviceShort: { zh: "学术服务", en: "Service" },
   projectsShort: { zh: "课题", en: "Projects" },
@@ -93,7 +93,7 @@ export const ui = {
   practiceHonors: { zh: "实践获奖", en: "Field awards" },
   personalHonors: { zh: "个人荣誉", en: "Personal honors" },
   grantClosed: { zh: "已结题", en: "Closed" },
-  serviceTitle: { zh: "学会、审稿与编委", en: "Society, reviewing, and editorial work" },
+  serviceTitle: { zh: "学会与审稿", en: "Society and reviewing" },
   serviceKicker: { zh: "学术任职", en: "Academic service" },
   current: { zh: "在读", en: "Now" },
   connect: { zh: "联系", en: "Contact" },
@@ -821,14 +821,6 @@ export const service = [
     },
   },
   {
-    role: { zh: "编委", en: "Editorial board" },
-    title: { zh: "中国时间银行发展研究报告", en: "China Time Bank Development Report" },
-    text: {
-      zh: "华东理工大学出版社，2022",
-      en: "East China University of Science and Technology Press, 2022",
-    },
-  },
-  {
     role: { zh: "审稿", en: "Reviewing" },
     title: { zh: "SSCI 期刊匿名审稿", en: "Anonymous review for SSCI journals" },
     text: {
@@ -842,10 +834,6 @@ export const memberships = [
   {
     name: { zh: "中国老年学和老年医学学会", en: "CAGGS" },
     text: { zh: "志愿与公益分会", en: "Volunteerism and public welfare" },
-  },
-  {
-    name: { zh: "中国时间银行发展研究报告", en: "China Time Bank Development Report" },
-    text: { zh: "编委", en: "Editorial board" },
   },
   {
     name: { zh: "SSCI", en: "SSCI" },
@@ -875,7 +863,7 @@ export const research = {
         zh: "研究时间银行、邻里互助与社区照护中的时间如何被组织、记录和交换。",
         en: "Studies how time is organized, recorded, and exchanged in time banks, neighbourhood mutual aid, and community care.",
       },
-      paperIds: ["bjss-2026-paidlabor", "cdsd-2024-timebank", "cpn-2025-timesaving"],
+      paperIds: ["bjss-2026-paidlabor", "ecust-2022-timebank", "cdsd-2024-timebank", "cpn-2025-timesaving"],
     },
     {
       index: "02",
@@ -942,6 +930,11 @@ export const research = {
       zh: "报刊（国家级）",
       en: "National newspapers",
     },
+    {
+      id: "book",
+      zh: "学术著作",
+      en: "Academic books",
+    },
   ],
   otherGroup: {
     id: "other",
@@ -968,6 +961,7 @@ export const paperTagCatalog = {
   journal: { zh: "期刊", en: "Journal", kind: "form" },
   conference: { zh: "会议", en: "Conference", kind: "form" },
   newspaper: { zh: "报刊", en: "Newspaper", kind: "form" },
+  book: { zh: "学术著作", en: "Book", kind: "form" },
   reprint: { zh: "人大复印", en: "RUC reprint", kind: "note" },
 };
 
@@ -1484,6 +1478,32 @@ export const papers = [
       en: "Zhang, C., & Xu, W. (2022). Opportunities and challenges of AI for people with disabilities: Analysis based on different types of disabled-oriented AI technology cases. Paper presented at the IJCAI 2022 Workshop on Artificial Intelligence—Diversity, Belonging, Equity, and Inclusion (AIDBEI), Vienna, Austria.",
     },
     href: "https://kdd.cs.ksu.edu/Workshops/IJCAI-2022-AIDBEI/",
+  },
+  {
+    id: "ecust-2022-timebank",
+    year: 2022,
+    group: "book",
+    index: { zh: "学术著作", en: "Academic book" },
+    tags: ["book"],
+    pubLang: "zh",
+    type: { zh: "学术著作", en: "Academic book" },
+    title: {
+      zh: "中国时间银行发展研究报告",
+      en: "China Time Bank Development Report",
+    },
+    authors: {
+      zh: "许文虎",
+      en: "Wenhu Xu",
+    },
+    venue: {
+      zh: "华东理工大学出版社",
+      en: "East China University of Science and Technology Press",
+    },
+    role: { zh: "编委", en: "Editorial board" },
+    citation: {
+      zh: "中国时间银行发展研究报告[M]. 上海: 华东理工大学出版社, 2022.",
+      en: "China Time Bank Development Report. (2022). East China University of Science and Technology Press.",
+    },
   },
 ];
 

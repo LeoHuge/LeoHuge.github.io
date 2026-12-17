@@ -133,6 +133,7 @@ export default function Home() {
     { id: "journals", zh: "期刊论文", en: "Journal articles", type: "期刊论文" },
     { id: "conferences", zh: "会议论文", en: "Conference papers", type: "会议论文" },
     { id: "newspapers", zh: "国家级报刊", en: "National newspapers", type: "报刊" },
+    { id: "books", zh: "学术著作", en: "Academic books", type: "学术著作" },
   ].map((group) => ({
     ...group,
     items: listedPapers.filter((paper) => paper.type.zh === group.type),
