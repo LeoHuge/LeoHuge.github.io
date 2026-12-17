@@ -417,7 +417,7 @@ main.arrive {
 
 .ctimes-chapters li {
   display: grid;
-  grid-template-columns: 7.5em minmax(0, 1fr);
+  grid-template-columns: 9em minmax(0, 1fr);
   gap: 8px 18px;
   align-items: baseline;
   padding: 12px 0;

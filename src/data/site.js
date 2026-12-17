@@ -122,12 +122,12 @@ export const ui = {
 export const ctimes = {
   title: { zh: "CTIMES", en: "CTIMES" },
   note: {
-    zh: "中国时间互助生态综合调查，把时间银行、积分互助等实践统称为时间互助。2019年起陆续建设，含三个纵向数据库和一个主索引。长沙两次、武汉两次，是2026年主库的基线。",
-    en: "China Time-based Integrated Mutual-aid Ecosystem Surveys. The name covers time banks, credit-based mutual aid, and related practice. Three longitudinal databases and one index, built up since 2019. The two Changsha rounds and two Wuhan rounds are the 2026 baseline of the main database.",
+    zh: "时间银行、积分互助，这里都叫时间互助。库从2019年开始做，三个库，再加一本总编号。长沙两次、武汉两次，是2026年主库的这一轮。",
+    en: "Time banks and credit mutual aid are both called time-based mutual aid here. The files start in 2019: three databases, plus one master list of numbers. Changsha twice and Wuhan twice are the 2026 round of the main file.",
   },
   index: {
-    zh: "主索引为406个机构、站点和社区统一编号。同一单位出现在几个库里，只编一个号。",
-    en: "The index gives one lasting number to each of 406 organizations, sites, and communities. A unit that appears in more than one database keeps a single number.",
+    zh: "机构、站点和社区一共406个号。同一家进了几个库，还是这一个号。",
+    en: "406 numbers in all, for organizations, sites, and communities. A place that shows up in more than one database keeps the same number.",
   },
   libraries: [
     {
@@ -135,8 +135,8 @@ export const ctimes = {
       mark: { zh: "摸面", en: "Coverage" },
       name: { zh: "时间互助全国追踪调查数据库", en: "Time-Based Mutual Aid National Tracking Survey" },
       text: {
-        zh: "清点全国机构及其存续。2019—2021年四轮调查，名单收录372家机构。",
-        en: "Lists organizations nationwide and whether they continue. Four national rounds in 2019–2021, with 372 organizations on the roster.",
+        zh: "看全国哪些机构还在。2019到2021年问了四轮，名单上372家。",
+        en: "Which organizations around the country are still there. Four rounds, 2019 to 2021, 372 names on the list.",
       },
     },
     {
@@ -144,8 +144,8 @@ export const ctimes = {
       mark: { zh: "核实", en: "Verification" },
       name: { zh: "时间互助与社会治理多主体调查数据生态库", en: "Time-Based Mutual Aid and Social Governance Multi-Actor Survey" },
       text: {
-        zh: "回到站点，用多方回答和现场材料核对是否还在运转。2026年武汉、长沙基线有19个站点档案。",
-        en: "Returns to the site and checks, from several accounts and the records on hand, whether it is still running. The 2026 Wuhan and Changsha baseline holds 19 site files.",
+        zh: "回到站点，把几边的说法和现场记录对上，看它还开不开。2026年武汉、长沙这一轮，19个站点。",
+        en: "Back at the site, what people say and what the records show have to line up. The 2026 Wuhan and Changsha round covers 19 sites.",
       },
     },
     {
@@ -153,53 +153,53 @@ export const ctimes = {
       mark: { zh: "辨型", en: "Comparison" },
       name: { zh: "时间互助典型调研数据库", en: "Time-Based Mutual Aid Case Research Survey" },
       text: {
-        zh: "按政府、社会组织、企业主导比较模式。第一波是南京六区19个社区的政府主导型。",
-        en: "Compares models led by government, social organizations, or firms. The first wave is the government-led time bank in 19 communities across six Nanjing districts.",
+        zh: "政府办的、社会组织办的、企业办的，分开来看。先做的是南京，六个区、19个社区，政府在管。",
+        en: "Government-run, organization-run, and firm-run sites are kept apart. Nanjing came first: 19 communities in six districts, run by the city.",
       },
     },
   ],
-  chaptersTitle: { zh: "体系说明", en: "How the database is organized" },
+  chaptersTitle: { zh: "记的时候守这几条", en: "Rules for keeping the files" },
   chapters: [
     {
-      title: { zh: "体系定位", en: "What it follows" },
+      title: { zh: "记什么", en: "What gets written down" },
       text: {
-        zh: "追踪组织和实践本身。人员更换不记成样本流失。同一站点分别问运营者、提供者和接受者。",
-        en: "It follows organizations and the practice itself. A change of people is not written down as sample loss. Operators, providers, and recipients are asked separately at the same site.",
+        zh: "记的是组织和这件事。人换了，不把这个站点记成丢了。一个站点要分开问：谁在管，谁来做事，谁在接受服务。",
+        en: "The record is the organization and the work. People can change without the site being marked as lost. At one site, ask separately who runs it, who does the work, and who receives it.",
       },
     },
     {
-      title: { zh: "三库分工", en: "Three jobs" },
+      title: { zh: "三个库各管一块", en: "Three files, three jobs" },
       text: {
-        zh: "全国库摸名单和历史状态，主库用多方材料核实现场，典型库比较不同模式。三类结论不能互相代替。",
-        en: "The national file keeps the roster and its history, the main file checks the site from several sources, and the case file compares models. The three kinds of conclusion do not stand in for one another.",
+        zh: "全国库留名单和以前的情况。主库到现场核对。典型库拿几种做法来比。一边得出的结论，不能拿去当另一边的。",
+        en: "The national file keeps the list and what happened before. The main file checks on site. The case file compares how different places do it. A finding from one cannot stand in for another.",
       },
     },
     {
-      title: { zh: "运行核定", en: "Whether a site is running" },
+      title: { zh: "还开不开", en: "Still open or not" },
       text: {
-        zh: "站点是否还在运转，要两个独立来源对上。负责人自己说的不能单独定案。状态归成运转、休眠、暂停、停止和未知。",
-        en: "A site counts as running only when two independent sources agree. The organizer’s own account cannot settle it alone. Status is recorded as running, dormant, paused, stopped, or unknown.",
+        zh: "还在不在运转，得有两个互不相干的说法对得上。负责人自己说了不算。写下来是：还在转、歇着、暂停、停了，或者还说不清。",
+        en: "To say a site is still running, two accounts that don’t depend on each other have to agree. The person in charge saying so is not enough. The note is: running, quiet, paused, stopped, or not yet clear.",
       },
     },
     {
-      title: { zh: "主索引", en: "The index" },
+      title: { zh: "编号", en: "The numbers" },
       text: {
-        zh: "机构编号长期不变。个人数据留在各库原件里，索引只记答卷对应哪一家。",
-        en: "Organization numbers stay fixed. Personal records remain in the original files. The index only notes which organization a questionnaire belongs to.",
+        zh: "机构的号定下来就不变。人的回答留在原来的库里。索引只标明这份问卷是哪一家的。",
+        en: "An organization’s number stays put. People’s answers stay in the original file. The index only says which place a questionnaire belongs to.",
       },
     },
     {
-      title: { zh: "外业整合", en: "One fieldwork trip" },
+      title: { zh: "一次出门", en: "One trip" },
       text: {
-        zh: "每次武汉、长沙的外业同时给三个库取材，不另组三套队伍。",
-        en: "Each Wuhan or Changsha trip collects for all three databases. There is not a separate team for each.",
+        zh: "去武汉或长沙，一次把三个库要的都收了，不再为此单组人。",
+        en: "A trip to Wuhan or Changsha picks up what all three files need. No separate team for each.",
       },
     },
     {
-      title: { zh: "使用与伦理", en: "Use and ethics" },
+      title: { zh: "什么能拿出去", en: "What can leave" },
       text: {
-        zh: "对外只提供去标识文件。原始问卷、录音和联系方式不对外。访谈用访问代码，不写姓名和站点名称。",
-        en: "Outside users receive de-identified files. Original questionnaires, recordings, and contact details stay internal. Interviews are cited by a visit code, without names or site names.",
+        zh: "往外给的是去掉姓名的文件。问卷原件、录音和电话不给。写到访谈时用编号，不写人名，也不写站点名字。",
+        en: "What goes out has the names taken off. Original questionnaires, recordings, and phone numbers stay in. Interviews are cited by a code, not by a person’s name or the site’s name.",
       },
     },
   ],
@@ -392,8 +392,8 @@ export const newsColumns = [
         date: "2026.12",
         title: { zh: "2026老龄志愿与公益服务大会", en: "2026 Congress on Volunteer and Public-Welfare Services for Older Adults" },
         text: {
-          zh: "12月2日至3日在北京大学召开。大会网页由我负责搭建、维护和运营。",
-          en: "Held at Peking University on 2–3 December. I built the congress site and look after its maintenance and day-to-day running.",
+          zh: "12月2日至3日在北京大学开。这个网页是我搭的，后来的修改和日常更新也是我在管。",
+          en: "2–3 December at Peking University. I built the site, and I still handle the edits and the day-to-day updates.",
         },
         href: "https://pkuiprai4c.pku.edu.cn/congress",
       },
@@ -1491,8 +1491,8 @@ export const toolsPage = {
   kicker: { zh: "工具", en: "Tools" },
   title: { zh: "调研工具", en: "Fieldwork tools" },
   aside: {
-    zh: "长沙、武汉四次时间银行调研里实际用过的问卷和访谈办法，用来服务 CTIMES 数据库的搭建。",
-    en: "The questionnaires and interview procedures from four time-bank rounds in Changsha and Wuhan, used to build the CTIMES database.",
+    zh: "长沙、武汉四次时间银行调研里用过的问卷和访谈办法。这些是给 CTIMES 收的。",
+    en: "The questionnaires and interview notes from four time-bank rounds in Changsha and Wuhan. Collected for CTIMES.",
   },
 };
 
@@ -1627,8 +1627,8 @@ export const blogPage = {
   kicker: { zh: "博客", en: "Blog" },
   title: { zh: "调研备忘", en: "Field notes" },
   aside: {
-    zh: "长沙两次、武汉两次，为 CTIMES（中国时间互助生态综合调查）数据库的搭建所做的调研。",
-    en: "Two rounds in Changsha and two in Wuhan, written up from fieldwork for the CTIMES database.",
+    zh: "长沙两次、武汉两次。这四次是去给 CTIMES 收材料。",
+    en: "Twice in Changsha, twice in Wuhan. These four trips were to collect material for CTIMES.",
   },
 };
 
