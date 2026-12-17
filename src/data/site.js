@@ -392,8 +392,8 @@ export const newsColumns = [
         date: "2026.12",
         title: { zh: "2026老龄志愿与公益服务大会", en: "2026 Congress on Volunteer and Public-Welfare Services for Older Adults" },
         text: {
-          zh: "12月2日至3日在北京大学召开。大会网站是我做的，后来的更新也是。",
-          en: "2–3 December at Peking University. I made the congress site, and the updates since then.",
+          zh: "12月2日至3日，2026年中国老年学和老年医学学会老龄志愿与公益服务大会在北京大学举行。大会由中国老年学和老年医学学会、北京大学人口研究所主办，以“老龄志愿公益法治化体系构建与实践探索”为主题。大会网页由许文虎搭建，并负责维护与运营。",
+          en: "From 2 to 3 December, the 2026 Congress of the China Association of Gerontology and Geriatrics on Volunteer and Public-Welfare Services for Older Adults was held at Peking University. The congress was hosted by the association and the Institute of Population Research, on the theme of building a rule-of-law system for these services and exploring its practice. Wenhu Xu built the congress website and is responsible for its maintenance and operation.",
         },
         href: "https://pkuiprai4c.pku.edu.cn/congress",
       },
