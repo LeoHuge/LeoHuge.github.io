@@ -392,8 +392,8 @@ export const newsColumns = [
         date: "2026.12",
         title: { zh: "2026老龄志愿与公益服务大会", en: "2026 Congress on Volunteer and Public-Welfare Services for Older Adults" },
         text: {
-          zh: "12月2日至3日在北京大学开。这个网页是我搭的，后来的修改和日常更新也是我在管。",
-          en: "2–3 December at Peking University. I built the site, and I still handle the edits and the day-to-day updates.",
+          zh: "12月2日至3日在北京大学召开。大会网站是我做的，后来的更新也是。",
+          en: "2–3 December at Peking University. I made the congress site, and the updates since then.",
         },
         href: "https://pkuiprai4c.pku.edu.cn/congress",
       },
