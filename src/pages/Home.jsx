@@ -68,11 +68,27 @@ function YearBars({ series, label }) {
   );
 }
 
+function gradeSaid(note, part) {
+  const hay = note.toLowerCase();
+  const needle = part.toLowerCase();
+  if (hay.includes(needle)) return true;
+  const words = needle.split(/[^a-z0-9\u4e00-\u9fff]+/).filter((word) => word.length > 1);
+  if (words.length > 1 && words.every((word) => hay.includes(word))) return true;
+  const compact = part.replace(/\s/g, "");
+  if (!/^[\u4e00-\u9fff]+$/.test(compact)) return false;
+  let index = 0;
+  for (const char of note) {
+    if (char === compact[index]) index += 1;
+    if (index === compact.length) return true;
+  }
+  return false;
+}
+
 function honorLines(item, t) {
   const grade = t(item.grade);
   const note = t(item.note);
   const parts = grade.split(/[·、]/).map((part) => part.trim()).filter(Boolean);
-  const covered = parts.length > 0 && parts.every((part) => note.includes(part));
+  const covered = parts.length > 0 && parts.every((part) => gradeSaid(note, part));
   return covered ? [note] : [grade, note].filter(Boolean);
 }
 
