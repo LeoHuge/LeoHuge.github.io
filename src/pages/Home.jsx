@@ -287,7 +287,8 @@ export default function Home() {
         </div>
       </nav>
 
-      <div className="shell dossier-body">
+      <div className="dossier-sheet">
+      <div className="shell">
 
       <section className="profile-split">
         <div id="bio">
@@ -316,16 +317,13 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
+      </div>
 
+      <div className="dossier-sheet is-tint">
+      <div className="shell">
       <section className="block" id="tracks" aria-labelledby="tracks-title">
         <h2 id="tracks-title">{t(ui.glanceLabel)}</h2>
-        <div className="topic-row">
-          {research.tracks.map((track) => (
-            <a key={track.index} href="#tracks">
-              {t(track.title)}
-            </a>
-          ))}
-        </div>
         <div className="theme-board">
           {research.tracks.map((track) => (
             <article key={track.index}>
@@ -336,7 +334,11 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
+      </div>
 
+      <div className="dossier-sheet">
+      <div className="shell">
       <section className="block" id="projects" aria-labelledby="projects-title">
         <h2 id="projects-title">{t(ui.projectsShort)}</h2>
         <div className="section-meter">
@@ -442,7 +444,11 @@ export default function Home() {
           </div>
         ))}
       </section>
+      </div>
+      </div>
 
+      <div className="dossier-sheet is-tint is-practice">
+      <div className="shell">
       <section className="block" id="service" aria-labelledby="service-title">
         <h2 id="service-title">{t(ui.serviceShort)}</h2>
         <div className="service-grid">
@@ -500,11 +506,16 @@ export default function Home() {
           ))}
         </div>
       </section>
+      </div>
+      </div>
 
+      <div className="dossier-sheet is-close">
+      <div className="shell">
       <figure className="qr-card dossier-qr">
         <img src="/homepage-qr.png" alt={t(ui.qrNote)} width="96" height="96" />
         <figcaption>{t(ui.qrNote)}</figcaption>
       </figure>
+      </div>
       </div>
     </div>
   );
